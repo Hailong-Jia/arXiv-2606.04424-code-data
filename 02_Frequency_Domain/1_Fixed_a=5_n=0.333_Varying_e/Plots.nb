@@ -1,0 +1,1334 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     55266,       1326]
+NotebookOptionsPosition[     54312,       1302]
+NotebookOutlinePosition[     54767,       1319]
+CellTagsIndexPosition[     54724,       1316]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{"Quit", "[", "]"}]], "Input",
+ CellChangeTimes->{{3.974494502920233*^9, 3.974494504182641*^9}},
+ CellLabel->"In[30]:=",ExpressionUUID->"6bcc779e-eea4-4bc5-b12f-a2ad59c6680e"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", "******)"}], "\n", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"AllcomplexData", "=", 
+     RowBox[{"{", "}"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"NNN", "=", 
+     RowBox[{"{", 
+      RowBox[{
+      "\"\<0.1\>\"", ",", "\"\<0.01\>\"", ",", "\"\<0.001\>\"", ",", 
+       "\"\<0.0001\>\"", ",", "\"\<0\>\""}], "}"}]}], ";"}], "\n", 
+   RowBox[{"For", "[", 
+    RowBox[{
+     RowBox[{"n", "=", "1"}], ",", 
+     RowBox[{"n", "<=", "5"}], ",", 
+     RowBox[{"n", "++"}], ",", "\n", 
+     RowBox[{
+      RowBox[{"fileName", "=", 
+       RowBox[{
+        RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<e=\>\"", "<>", 
+        RowBox[{"NNN", "[", 
+         RowBox[{"[", "n", "]"}], "]"}], "<>", "\"\<,n=0.333,a=5.dat\>\""}]}],
+       ";", "\n", 
+      RowBox[{"data", "=", 
+       RowBox[{"Import", "[", 
+        RowBox[{"fileName", ",", "\"\<List\>\""}], "]"}]}], ";", "\n", 
+      RowBox[{"complexData", "=", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"Re", "[", 
+            RowBox[{"ToExpression", "[", 
+             RowBox[{"data", "[", 
+              RowBox[{"[", "i", "]"}], "]"}], "]"}], "]"}], ",", 
+           RowBox[{"-", 
+            RowBox[{"Im", "[", 
+             RowBox[{"ToExpression", "[", 
+              RowBox[{"data", "[", 
+               RowBox[{"[", "i", "]"}], "]"}], "]"}], "]"}]}]}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"i", ",", "1", ",", 
+           RowBox[{"Length", "[", "data", "]"}]}], "}"}]}], "]"}]}], ";", 
+      "\n", 
+      StyleBox[
+       RowBox[{"AllcomplexData", "=", 
+        RowBox[{"AppendTo", "[", 
+         RowBox[{"AllcomplexData", ",", "complexData"}], "]"}]}], "Code"], 
+      StyleBox[";", "Code"]}]}], "\n", "]"}], "\n", "\n", 
+   RowBox[{"FirstQNM", "=", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"AllcomplexData", "[", 
+       RowBox[{"[", 
+        RowBox[{"1", ",", "1"}], "]"}], "]"}], ",", 
+      RowBox[{"AllcomplexData", "[", 
+       RowBox[{"[", 
+        RowBox[{"2", ",", "1"}], "]"}], "]"}], ",", 
+      RowBox[{"AllcomplexData", "[", 
+       RowBox[{"[", 
+        RowBox[{"3", ",", "1"}], "]"}], "]"}], ",", 
+      RowBox[{"AllcomplexData", "[", 
+       RowBox[{"[", 
+        RowBox[{"4", ",", "1"}], "]"}], "]"}], ",", 
+      RowBox[{"AllcomplexData", "[", 
+       RowBox[{"[", 
+        RowBox[{"5", ",", "1"}], "]"}], "]"}]}], "}"}]}]}]}]], "Code",
+ CellChangeTimes->{{3.9744946440174184`*^9, 3.974494666825918*^9}, {
+  3.974494728405203*^9, 3.9744947300611115`*^9}, {3.9744947601892157`*^9, 
+  3.9744948397270966`*^9}, {3.9744948762282953`*^9, 3.9744948927674265`*^9}, {
+  3.974495018794876*^9, 3.9744951276311417`*^9}, {3.9744951763392973`*^9, 
+  3.974495222370426*^9}, {3.9744952758702703`*^9, 3.9744952771045694`*^9}, {
+  3.974495487714143*^9, 3.9744954915113006`*^9}, {3.974497635551948*^9, 
+  3.974497694996526*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"c119be25-6225-4617-81db-01d59b884b74"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"0.326274`", ",", "0.153405`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0.242234`", ",", "0.341501`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0.122729`", ",", "0.459683`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0.0473244`", ",", "0.493113`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0.`", ",", "0.5`"}], "}"}]}], "}"}]], "Output",
+ CellChangeTimes->{{3.97449769620713*^9, 3.9744977064262047`*^9}, {
+   3.974793625944451*^9, 3.9747936479373198`*^9}, 3.975559429442776*^9},
+ CellLabel->"Out[4]=",ExpressionUUID->"dd4e6140-5fde-4c0f-976f-7f6727744f71"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"crossMarker", "=", 
+   RowBox[{"Graphics", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Thickness", "[", "0.2", "]"}], ",", 
+       RowBox[{"(*", 
+        RowBox[{
+        "Line thickness", ", ", 
+         "make it more visible"}], "*)"}], 
+       RowBox[{"Line", "[", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"0", ",", "0"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"1", ",", "1"}], "}"}]}], "}"}], "]"}], ",", 
+       RowBox[{"(*", "First diagonal", "*)"}], 
+       RowBox[{"Line", "[", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"0", ",", "1"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"1", ",", "0"}], "}"}]}], "}"}], "]"}]}], "  ", 
+      RowBox[{"(*", "Second diagonal", "*)"}], "}"}], 
+     ",", 
+     RowBox[{"ImageSize", "->", "20"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"P1", "=", 
+   RowBox[{"ListPlot", "[", 
+    RowBox[{
+     RowBox[{"AllcomplexData", "[", 
+      RowBox[{"[", "1", "]"}], "]"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"-", "0.1"}], ",", "1.5"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", "1.2"}], "}"}]}], "}"}]}], ",", 
+     RowBox[{"PlotLegends", "\[Rule]", 
+      RowBox[{"Placed", "[", 
+       RowBox[{
+        RowBox[{"LineLegend", "[", 
+         RowBox[{
+          RowBox[{"{", "\"\<\[Epsilon]=0.1\>\"", "}"}], ",", 
+          RowBox[{"LegendMarkerSize", "\[Rule]", 
+           RowBox[{"{", 
+            RowBox[{"22.5", ",", "15"}], "}"}]}], ",", 
+          RowBox[{"LabelStyle", "\[Rule]", "15"}]}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0.166", ",", "0.63"}], "}"}]}], "]"}]}], ",", 
+     RowBox[{"LabelStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"Directive", "[", 
+        RowBox[{"Black", ",", "17"}], "]"}], "}"}]}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"FrameLabel", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<Re\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}], ",", 
+        "\[IndentingNewLine]", "                          ", 
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<-Im\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}]}], "}"}]}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"AxesStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Directive", "[", 
+         RowBox[{
+          RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}], 
+        ",", 
+        RowBox[{"Directive", "[", 
+         RowBox[{
+          RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}]}], 
+       "}"}]}], ",", 
+     RowBox[{"PlotMarkers", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"{", 
+        RowBox[{"\"\<\[FilledCircle]\>\"", ",", "15"}], "}"}], "}"}]}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"{", "Red", "}"}], "}"}]}], ",", 
+     RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+     RowBox[{"Axes", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"True", ",", "True"}], "}"}]}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"P2", "=", 
+   RowBox[{"ListPlot", "[", 
+    RowBox[{
+     RowBox[{"AllcomplexData", "[", 
+      RowBox[{"[", "2", "]"}], "]"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"-", "0.1"}], ",", "1.5"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", "1.2"}], "}"}]}], "}"}]}], ",", 
+     RowBox[{"PlotLegends", "\[Rule]", 
+      RowBox[{"Placed", "[", 
+       RowBox[{
+        RowBox[{"LineLegend", "[", 
+         RowBox[{
+          RowBox[{"{", "\"\<\[Epsilon]=0.01\>\"", "}"}], ",", 
+          RowBox[{"LegendMarkerSize", "\[Rule]", 
+           RowBox[{"{", 
+            RowBox[{"22.5", ",", "15"}], "}"}]}], ",", 
+          RowBox[{"LabelStyle", "\[Rule]", "15"}]}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0.178", ",", "0.71"}], "}"}]}], "]"}]}], ",", 
+     RowBox[{"LabelStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"Directive", "[", 
+        RowBox[{"Black", ",", "17"}], "]"}], "}"}]}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"FrameLabel", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<Re\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}], ",", 
+        "\[IndentingNewLine]", "                          ", 
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<-Im\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}]}], "}"}]}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"AxesStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Directive", "[", 
+         RowBox[{
+          RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}], 
+        ",", 
+        RowBox[{"Directive", "[", 
+         RowBox[{
+          RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}]}], 
+       "}"}]}], ",", 
+     RowBox[{"PlotMarkers", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"{", 
+        RowBox[{"\"\<\[FilledDiamond]\>\"", ",", "15"}], "}"}], "}"}]}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"{", "Blue", "}"}], "}"}]}], ",", 
+     RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+     RowBox[{"Axes", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"True", ",", "True"}], "}"}]}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"P3", "=", 
+   RowBox[{"ListPlot", "[", 
+    RowBox[{
+     RowBox[{"AllcomplexData", "[", 
+      RowBox[{"[", "3", "]"}], "]"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"-", "0.1"}], ",", "1.5"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", "1.2"}], "}"}]}], "}"}]}], ",", 
+     RowBox[{"PlotLegends", "\[Rule]", 
+      RowBox[{"Placed", "[", 
+       RowBox[{
+        RowBox[{"LineLegend", "[", 
+         RowBox[{
+          RowBox[{"{", "\"\<\[Epsilon]=0.001\>\"", "}"}], ",", 
+          RowBox[{"LegendMarkerSize", "\[Rule]", 
+           RowBox[{"{", 
+            RowBox[{"22.5", ",", "15"}], "}"}]}], ",", 
+          RowBox[{"LabelStyle", "\[Rule]", "15"}]}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0.19", ",", "0.79"}], "}"}]}], "]"}]}], ",", 
+     RowBox[{"LabelStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"Directive", "[", 
+        RowBox[{"Black", ",", "17"}], "]"}], "}"}]}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"FrameLabel", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<Re\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}], ",", 
+        "\[IndentingNewLine]", "                          ", 
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<-Im\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}]}], "}"}]}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"AxesStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Directive", "[", 
+         RowBox[{
+          RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}], 
+        ",", 
+        RowBox[{"Directive", "[", 
+         RowBox[{
+          RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}]}], 
+       "}"}]}], ",", 
+     RowBox[{"PlotMarkers", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"{", 
+        RowBox[{"\"\<\[FilledSquare]\>\"", ",", "15"}], "}"}], "}"}]}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"1", ",", "0", ",", "1"}], "]"}], "}"}]}], ",", 
+     RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+     RowBox[{"Axes", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"True", ",", "True"}], "}"}]}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"P4", "=", 
+   RowBox[{"ListPlot", "[", 
+    RowBox[{
+     RowBox[{"AllcomplexData", "[", 
+      RowBox[{"[", "4", "]"}], "]"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"-", "0.1"}], ",", "1.5"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", "1.2"}], "}"}]}], "}"}]}], ",", 
+     RowBox[{"PlotLegends", "\[Rule]", 
+      RowBox[{"Placed", "[", 
+       RowBox[{
+        RowBox[{"LineLegend", "[", 
+         RowBox[{
+          RowBox[{"{", "\"\<\[Epsilon]=0.0001\>\"", "}"}], ",", 
+          RowBox[{"LegendMarkerSize", "\[Rule]", 
+           RowBox[{"{", 
+            RowBox[{"22.5", ",", "15"}], "}"}]}], ",", 
+          RowBox[{"LabelStyle", "\[Rule]", "15"}]}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0.2", ",", "0.87"}], "}"}]}], "]"}]}], ",", 
+     RowBox[{"LabelStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"Directive", "[", 
+        RowBox[{"Black", ",", "17"}], "]"}], "}"}]}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"FrameLabel", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<Re\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}], ",", 
+        "\[IndentingNewLine]", "                          ", 
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<-Im\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}]}], "}"}]}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"AxesStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Directive", "[", 
+         RowBox[{
+          RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}], 
+        ",", 
+        RowBox[{"Directive", "[", 
+         RowBox[{
+          RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}]}], 
+       "}"}]}], ",", 
+     RowBox[{"PlotMarkers", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"{", 
+        RowBox[{"\"\<\[FilledUpTriangle]\>\"", ",", "15"}], "}"}], "}"}]}], 
+     ",", 
+     RowBox[{"PlotStyle", "\[Rule]", 
+      RowBox[{"{", "Purple", "}"}]}], ",", 
+     RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+     RowBox[{"Axes", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"True", ",", "True"}], "}"}]}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P5", "=", 
+    RowBox[{"ListPlot", "[", 
+     RowBox[{
+      RowBox[{"AllcomplexData", "[", 
+       RowBox[{"[", "5", "]"}], "]"}], ",", 
+      RowBox[{"PlotRange", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"-", "0.1"}], ",", "1.5"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"0", ",", "1.2"}], "}"}]}], "}"}]}], ",", 
+      RowBox[{"PlotLegends", "\[Rule]", 
+       RowBox[{"Placed", "[", 
+        RowBox[{
+         RowBox[{"LineLegend", "[", 
+          RowBox[{
+           RowBox[{"{", "\"\<\[Epsilon]=0\>\"", "}"}], ",", 
+           RowBox[{"LegendMarkerSize", "\[Rule]", 
+            RowBox[{"{", 
+             RowBox[{"22.5", ",", "15"}], "}"}]}], ",", 
+           RowBox[{"LabelStyle", "\[Rule]", "15"}]}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"0.15", ",", "0.95"}], "}"}]}], "]"}]}], ",", 
+      RowBox[{"LabelStyle", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"Directive", "[", 
+         RowBox[{"Black", ",", "17"}], "]"}], "}"}]}], ",", 
+      "\[IndentingNewLine]", 
+      RowBox[{"FrameLabel", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\<Re\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}], ",", 
+         "\[IndentingNewLine]", "                          ", 
+         RowBox[{"Style", "[", 
+          RowBox[{
+          
+          "\"\<-Im\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}]}], "}"}]}], ",", 
+      "\[IndentingNewLine]", 
+      RowBox[{"AxesStyle", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Directive", "[", 
+          RowBox[{
+           RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}], 
+         ",", 
+         RowBox[{"Directive", "[", 
+          RowBox[{
+           RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}]}], 
+        "}"}]}], ",", 
+      RowBox[{"PlotMarkers", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"{", 
+         RowBox[{"crossMarker", ",", "13"}], "}"}], "}"}]}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", 
+       RowBox[{"{", "Black", "}"}]}], ",", "\[IndentingNewLine]", 
+      RowBox[{"Prolog", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Thickness", "[", "0.001", "]"}], ",", 
+         RowBox[{"Line", "[", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"0", ",", "0"}], "}"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "1.2"}], "}"}]}], "}"}], "]"}]}], "}"}]}], ",",
+       "\[IndentingNewLine]", 
+      RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+      RowBox[{"Axes", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"True", ",", "True"}], "}"}]}]}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P6", "=", 
+    RowBox[{"ListLinePlot", "[", 
+     RowBox[{"FirstQNM", ",", 
+      RowBox[{"PlotRange", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"-", "0.1"}], ",", "1.5"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"0", ",", "1.2"}], "}"}]}], "}"}]}], ",", 
+      "\[IndentingNewLine]", 
+      RowBox[{"LabelStyle", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"Directive", "[", 
+         RowBox[{"Black", ",", "17"}], "]"}], "}"}]}], ",", 
+      "\[IndentingNewLine]", 
+      RowBox[{"FrameLabel", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\<Re\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}], ",", 
+         "\[IndentingNewLine]", "                          ", 
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\<-Im\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}]}], "}"}]}], ",", 
+      "\[IndentingNewLine]", 
+      RowBox[{"AxesStyle", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Directive", "[", 
+          RowBox[{
+           RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}], 
+         ",", 
+         RowBox[{"Directive", "[", 
+          RowBox[{
+           RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}]}], 
+        "}"}]}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"Black", ",", "Dashed"}], "}"}]}], ",", 
+      RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+      RowBox[{"Axes", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"True", ",", "True"}], "}"}]}]}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"P12345", "=", 
+  RowBox[{"Show", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"P5", ",", "P2", ",", "P3", ",", "P4", ",", "P1", ",", "P6"}], 
+     "}"}], ",", 
+    RowBox[{"ImageSize", "\[Rule]", 
+     RowBox[{"{", 
+      RowBox[{"420", ",", "300"}], "}"}]}], ",", 
+    RowBox[{"AspectRatio", "\[Rule]", "Full"}]}], 
+   "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Export", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"NotebookDirectory", "[", "]"}], "<>", 
+    "\"\<spectrum-varye.eps\>\""}], ",", "P12345", ",", "\"\<EPS\>\""}], 
+  "]"}]}], "Code",
+ CellChangeTimes->{{3.963037629245202*^9, 3.963037662968706*^9}, {
+   3.9630378626613417`*^9, 3.9630378839209213`*^9}, {3.963037980246543*^9, 
+   3.9630380691821795`*^9}, 3.963038229335102*^9, {3.9630382857198267`*^9, 
+   3.9630382926117115`*^9}, {3.963038350176256*^9, 3.9630383763419895`*^9}, {
+   3.9630384309814777`*^9, 3.963038569899827*^9}, {3.9630388328885365`*^9, 
+   3.963039067250574*^9}, {3.963039113902975*^9, 3.9630391352835255`*^9}, {
+   3.9632900500299153`*^9, 3.9632901934465027`*^9}, 3.9656806643888083`*^9, {
+   3.965722533802603*^9, 3.9657225864692707`*^9}, {3.96708441657782*^9, 
+   3.9670844680919085`*^9}, {3.9670855333574677`*^9, 3.967085580871375*^9}, {
+   3.974495480461198*^9, 3.9744954823568425`*^9}, {3.9744955288882093`*^9, 
+   3.9744955290188227`*^9}, {3.9744955955765085`*^9, 3.974495617222265*^9}, {
+   3.9744956475522995`*^9, 3.974495648484105*^9}, {3.9744956898555574`*^9, 
+   3.9744958711558437`*^9}, {3.9744959578069057`*^9, 
+   3.9744960491607466`*^9}, {3.974496207190995*^9, 3.9744962229762077`*^9}, {
+   3.9744962699988422`*^9, 3.9744962709915*^9}, {3.974496328593035*^9, 
+   3.974496454114212*^9}, 3.9744965365632143`*^9, {3.9744965699502482`*^9, 
+   3.9744966994536858`*^9}, {3.974496813723236*^9, 3.9744968522546854`*^9}, {
+   3.9744969054279895`*^9, 3.9744969907123604`*^9}, {3.974497029049209*^9, 
+   3.9744970413899293`*^9}, {3.974497199270466*^9, 3.974497218824649*^9}, {
+   3.9744972599593763`*^9, 3.974497298555045*^9}, {3.9744973507537317`*^9, 
+   3.9744973641915307`*^9}, {3.974497466486309*^9, 3.974497525882072*^9}, {
+   3.974497560491208*^9, 3.9744976316664553`*^9}, {3.974497724734558*^9, 
+   3.974497750875415*^9}, {3.974497807221135*^9, 3.974497877942402*^9}, {
+   3.974793545433837*^9, 3.9747935748414497`*^9}},
+ CellLabel->"In[5]:=",ExpressionUUID->"d2a08562-4897-4aba-bfb8-d5adb543d883"],
+
+Cell[BoxData[
+ TagBox[
+  GraphicsBox[{{{{}, 
+      {GrayLevel[0], PointSize[0.012833333333333334`], AbsoluteThickness[1.6],
+        GeometricTransformationBox[InsetBox[
+         FormBox[
+          StyleBox[
+           GraphicsBox[
+            {Thickness[0.2], LineBox[{{0, 0}, {1, 1}}], 
+             LineBox[{{0, 1}, {1, 0}}]},
+            ImageSize->20],
+           StripOnInput->False,
+           GraphicsBoxOptions->{DefaultBaseStyle->Directive[
+             PointSize[0.012833333333333334`], 
+             AbsoluteThickness[1.6], 
+             GrayLevel[0]]}],
+          TraditionalForm], {0., 0.}, Automatic, Offset[13]], {{{0., 0.5}}, {{
+        0., 1.5}}, {{0., 2.5}}}]}, {{}, {}}}, {{}, 
+      {RGBColor[0, 0, 1], PointSize[0.012833333333333334`], AbsoluteThickness[
+       1.6], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledDiamond]\"\>",
+          StripOnInput->False,
+          FontSize->15], {0., 0.}], {{{0.242234, 0.341501}}, {{0.506643, 
+        0.521727}}, {{0.811444, 0.511426}}, {{1.08882, 0.590693}}, {{1.37548, 
+        0.63509}}, {{1.62459, 0.706934}}, {{1.94114, 
+        0.728799}}}]}, {{}, {}}}, {{}, 
+      {RGBColor[1, 0, 1], PointSize[0.012833333333333334`], AbsoluteThickness[
+       1.6], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledSquare]\"\>",
+          StripOnInput->False,
+          FontSize->15], {0., 0.}], {{{0.122729, 0.459683}}, {{0.521514, 
+        0.806281}}, {{0.766276, 0.831153}}, {{1.12038, 0.869246}}, {{1.40298, 
+        0.941169}}, {{1.72155, 0.985919}}}]}, {{}, {}}}, {{}, 
+      {RGBColor[0.5, 0, 0.5], PointSize[0.012833333333333334`], 
+       AbsoluteThickness[1.6], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledUpTriangle]\"\>",
+          StripOnInput->False,
+          FontSize->15], {0., 0.}], {{{0.0473244, 0.493113}}, {{0.0473244, 
+        0.493113}}}]}, {{}, {}}}, {{}, 
+      {RGBColor[1, 0, 0], PointSize[0.012833333333333334`], AbsoluteThickness[
+       1.6], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->15], {0., 0.}], {{{0.326274, 0.153405}}, {{0.529673, 
+        0.265976}}, {{0.866662, 0.301952}}, {{1.14597, 0.387304}}, {{1.45159, 
+        0.461273}}, {{1.75508, 0.520663}}, {{2.02217, 
+        0.572839}}}]}, {{}, {}}}, {{}, {{}, {}, 
+       {GrayLevel[0], PointSize[
+         NCache[
+          Rational[7, 360], 0.019444444444444445`]], AbsoluteThickness[1.6], 
+        Dashing[{Small, Small}], 
+        LineBox[{{0.326274, 0.153405}, {0.242234, 0.341501}, {0.122729, 
+         0.459683}, {0.0473244, 0.493113}, {0., 0.5}}]}}, {{}, {}}}}, {
+     InsetBox[
+      TemplateBox[{"\"\[Epsilon]=0\""},
+       "LineLegend",
+       DisplayFunction->(StyleBox[
+         StyleBox[
+          PaneBox[
+           TagBox[
+            GridBox[{{
+               TagBox[
+                GridBox[{{
+                   GraphicsBox[{{}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    GrayLevel[0]], {
+                    InsetBox[
+                    GraphicsBox[{
+                    Thickness[0.2], 
+                    LineBox[{{0, 0}, {1, 1}}], 
+                    LineBox[{{0, 1}, {1, 0}}]}, {
+                    DefaultBaseStyle -> {"Graphics", {
+                    AbsolutePointSize[6]}, 
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    GrayLevel[0]]}, ImageSize -> 20}], 
+                    NCache[
+                    Scaled[{
+                    Rational[1, 2], 
+                    Rational[1, 2]}], 
+                    Scaled[{0.5, 0.5}]], Automatic, 
+                    Scaled[1]]}}}, AspectRatio -> Full, 
+                    ImageSize -> {22.5, 15}, PlotRangePadding -> None, 
+                    ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.1] -> Baseline)], #}}, 
+                 GridBoxAlignment -> {
+                  "Columns" -> {Center, Left}, "Rows" -> {{Baseline}}}, 
+                 AutoDelete -> False, 
+                 GridBoxDividers -> {
+                  "Columns" -> {{False}}, "Rows" -> {{False}}}, 
+                 GridBoxItemSize -> {"Columns" -> {{All}}, "Rows" -> {{All}}},
+                  GridBoxSpacings -> {
+                  "Columns" -> {{0.5}}, "Rows" -> {{0.8}}}], "Grid"]}}, 
+             GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+             AutoDelete -> False, 
+             GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{1}}, "Rows" -> {{0}}}], 
+            "Grid"], Alignment -> Left, AppearanceElements -> None, 
+           ImageMargins -> {{5, 5}, {5, 5}}, ImageSizeAction -> 
+           "ResizeToFit"], LineIndent -> 0, StripOnInput -> False], {
+         FontSize -> 15, FontFamily -> "Arial"}, Background -> Automatic, 
+         StripOnInput -> False]& ),
+       Editable->True,
+       InterpretationFunction:>(RowBox[{"LineLegend", "[", 
+          RowBox[{
+            RowBox[{"{", 
+              RowBox[{"Directive", "[", 
+                RowBox[{
+                  RowBox[{"PointSize", "[", "0.012833333333333334`", "]"}], 
+                  ",", 
+                  RowBox[{"AbsoluteThickness", "[", "1.6`", "]"}], ",", 
+                  
+                  TemplateBox[<|"color" -> GrayLevel[0]|>, 
+                   "GrayLevelColorSwatchTemplate"]}], "]"}], "}"}], ",", 
+            RowBox[{"{", #, "}"}], ",", 
+            RowBox[{"LegendMarkers", "\[Rule]", 
+              RowBox[{"{", 
+                RowBox[{"{", 
+                  RowBox[{
+                    GraphicsBox[{
+                    Thickness[0.2], 
+                    LineBox[{{0, 0}, {1, 1}}], 
+                    LineBox[{{0, 1}, {1, 0}}]}, ImageSize -> 20], ",", "13"}],
+                   "}"}], "}"}]}], ",", 
+            RowBox[{"Joined", "\[Rule]", 
+              RowBox[{"{", "False", "}"}]}], ",", 
+            RowBox[{"LabelStyle", "\[Rule]", "15"}], ",", 
+            RowBox[{"LegendLayout", "\[Rule]", "\"Column\""}], ",", 
+            RowBox[{"LegendMarkerSize", "\[Rule]", 
+              RowBox[{"{", 
+                RowBox[{"22.5`", ",", "15"}], "}"}]}]}], "]"}]& )], 
+      Scaled[{0.15, 0.95}], ImageScaled[{0.5, 0.5}],
+      BaseStyle->{FontSize -> Larger},
+      FormatType->StandardForm], InsetBox[
+      TemplateBox[{"\"\[Epsilon]=0.01\""},
+       "LineLegend",
+       DisplayFunction->(StyleBox[
+         StyleBox[
+          PaneBox[
+           TagBox[
+            GridBox[{{
+               TagBox[
+                GridBox[{{
+                   GraphicsBox[{{}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[0, 0, 1]], {
+                    InsetBox[
+                    FormBox[
+                    StyleBox["\"\[FilledDiamond]\"", 
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[0, 0, 1]], FontSize -> 15, Plain, StripOnInput -> 
+                    False], TraditionalForm], 
+                    NCache[
+                    Scaled[{
+                    Rational[1, 2], 
+                    Rational[1, 2]}], 
+                    Scaled[{0.5, 0.5}]]]}}}, AspectRatio -> Full, 
+                    ImageSize -> {22.5, 15}, PlotRangePadding -> None, 
+                    ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.1] -> Baseline)], #}}, 
+                 GridBoxAlignment -> {
+                  "Columns" -> {Center, Left}, "Rows" -> {{Baseline}}}, 
+                 AutoDelete -> False, 
+                 GridBoxDividers -> {
+                  "Columns" -> {{False}}, "Rows" -> {{False}}}, 
+                 GridBoxItemSize -> {"Columns" -> {{All}}, "Rows" -> {{All}}},
+                  GridBoxSpacings -> {
+                  "Columns" -> {{0.5}}, "Rows" -> {{0.8}}}], "Grid"]}}, 
+             GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+             AutoDelete -> False, 
+             GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{1}}, "Rows" -> {{0}}}], 
+            "Grid"], Alignment -> Left, AppearanceElements -> None, 
+           ImageMargins -> {{5, 5}, {5, 5}}, ImageSizeAction -> 
+           "ResizeToFit"], LineIndent -> 0, StripOnInput -> False], {
+         FontSize -> 15, FontFamily -> "Arial"}, Background -> Automatic, 
+         StripOnInput -> False]& ),
+       Editable->True,
+       InterpretationFunction:>(RowBox[{"LineLegend", "[", 
+          RowBox[{
+            RowBox[{"{", 
+              RowBox[{"Directive", "[", 
+                RowBox[{
+                  RowBox[{"PointSize", "[", "0.012833333333333334`", "]"}], 
+                  ",", 
+                  RowBox[{"AbsoluteThickness", "[", "1.6`", "]"}], ",", 
+                  
+                  TemplateBox[<|"color" -> RGBColor[0, 0, 1]|>, 
+                   "RGBColorSwatchTemplate"]}], "]"}], "}"}], ",", 
+            RowBox[{"{", #, "}"}], ",", 
+            RowBox[{"LegendMarkers", "\[Rule]", 
+              RowBox[{"{", 
+                RowBox[{"{", 
+                  RowBox[{"\"\[FilledDiamond]\"", ",", "15"}], "}"}], "}"}]}],
+             ",", 
+            RowBox[{"Joined", "\[Rule]", 
+              RowBox[{"{", "False", "}"}]}], ",", 
+            RowBox[{"LabelStyle", "\[Rule]", "15"}], ",", 
+            RowBox[{"LegendLayout", "\[Rule]", "\"Column\""}], ",", 
+            RowBox[{"LegendMarkerSize", "\[Rule]", 
+              RowBox[{"{", 
+                RowBox[{"22.5`", ",", "15"}], "}"}]}]}], "]"}]& )], 
+      Scaled[{0.178, 0.71}], ImageScaled[{0.5, 0.5}],
+      BaseStyle->{FontSize -> Larger},
+      FormatType->StandardForm], InsetBox[
+      TemplateBox[{"\"\[Epsilon]=0.001\""},
+       "LineLegend",
+       DisplayFunction->(StyleBox[
+         StyleBox[
+          PaneBox[
+           TagBox[
+            GridBox[{{
+               TagBox[
+                GridBox[{{
+                   GraphicsBox[{{}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[1, 0, 1]], {
+                    InsetBox[
+                    FormBox[
+                    StyleBox["\"\[FilledSquare]\"", 
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[1, 0, 1]], FontSize -> 15, Plain, StripOnInput -> 
+                    False], TraditionalForm], 
+                    NCache[
+                    Scaled[{
+                    Rational[1, 2], 
+                    Rational[1, 2]}], 
+                    Scaled[{0.5, 0.5}]]]}}}, AspectRatio -> Full, 
+                    ImageSize -> {22.5, 15}, PlotRangePadding -> None, 
+                    ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.1] -> Baseline)], #}}, 
+                 GridBoxAlignment -> {
+                  "Columns" -> {Center, Left}, "Rows" -> {{Baseline}}}, 
+                 AutoDelete -> False, 
+                 GridBoxDividers -> {
+                  "Columns" -> {{False}}, "Rows" -> {{False}}}, 
+                 GridBoxItemSize -> {"Columns" -> {{All}}, "Rows" -> {{All}}},
+                  GridBoxSpacings -> {
+                  "Columns" -> {{0.5}}, "Rows" -> {{0.8}}}], "Grid"]}}, 
+             GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+             AutoDelete -> False, 
+             GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{1}}, "Rows" -> {{0}}}], 
+            "Grid"], Alignment -> Left, AppearanceElements -> None, 
+           ImageMargins -> {{5, 5}, {5, 5}}, ImageSizeAction -> 
+           "ResizeToFit"], LineIndent -> 0, StripOnInput -> False], {
+         FontSize -> 15, FontFamily -> "Arial"}, Background -> Automatic, 
+         StripOnInput -> False]& ),
+       Editable->True,
+       InterpretationFunction:>(RowBox[{"LineLegend", "[", 
+          RowBox[{
+            RowBox[{"{", 
+              RowBox[{"Directive", "[", 
+                RowBox[{
+                  RowBox[{"PointSize", "[", "0.012833333333333334`", "]"}], 
+                  ",", 
+                  RowBox[{"AbsoluteThickness", "[", "1.6`", "]"}], ",", 
+                  
+                  TemplateBox[<|"color" -> RGBColor[1, 0, 1]|>, 
+                   "RGBColorSwatchTemplate"]}], "]"}], "}"}], ",", 
+            RowBox[{"{", #, "}"}], ",", 
+            RowBox[{"LegendMarkers", "\[Rule]", 
+              RowBox[{"{", 
+                RowBox[{"{", 
+                  RowBox[{"\"\[FilledSquare]\"", ",", "15"}], "}"}], "}"}]}], 
+            ",", 
+            RowBox[{"Joined", "\[Rule]", 
+              RowBox[{"{", "False", "}"}]}], ",", 
+            RowBox[{"LabelStyle", "\[Rule]", "15"}], ",", 
+            RowBox[{"LegendLayout", "\[Rule]", "\"Column\""}], ",", 
+            RowBox[{"LegendMarkerSize", "\[Rule]", 
+              RowBox[{"{", 
+                RowBox[{"22.5`", ",", "15"}], "}"}]}]}], "]"}]& )], 
+      Scaled[{0.19, 0.79}], ImageScaled[{0.5, 0.5}],
+      BaseStyle->{FontSize -> Larger},
+      FormatType->StandardForm], InsetBox[
+      TemplateBox[{"\"\[Epsilon]=0.0001\""},
+       "LineLegend",
+       DisplayFunction->(StyleBox[
+         StyleBox[
+          PaneBox[
+           TagBox[
+            GridBox[{{
+               TagBox[
+                GridBox[{{
+                   GraphicsBox[{{}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[0.5, 0, 0.5]], {
+                    InsetBox[
+                    FormBox[
+                    StyleBox["\"\[FilledUpTriangle]\"", 
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[0.5, 0, 0.5]], FontSize -> 15, Plain, 
+                    StripOnInput -> False], TraditionalForm], 
+                    NCache[
+                    Scaled[{
+                    Rational[1, 2], 
+                    Rational[1, 2]}], 
+                    Scaled[{0.5, 0.5}]]]}}}, AspectRatio -> Full, 
+                    ImageSize -> {22.5, 15}, PlotRangePadding -> None, 
+                    ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.1] -> Baseline)], #}}, 
+                 GridBoxAlignment -> {
+                  "Columns" -> {Center, Left}, "Rows" -> {{Baseline}}}, 
+                 AutoDelete -> False, 
+                 GridBoxDividers -> {
+                  "Columns" -> {{False}}, "Rows" -> {{False}}}, 
+                 GridBoxItemSize -> {"Columns" -> {{All}}, "Rows" -> {{All}}},
+                  GridBoxSpacings -> {
+                  "Columns" -> {{0.5}}, "Rows" -> {{0.8}}}], "Grid"]}}, 
+             GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+             AutoDelete -> False, 
+             GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{1}}, "Rows" -> {{0}}}], 
+            "Grid"], Alignment -> Left, AppearanceElements -> None, 
+           ImageMargins -> {{5, 5}, {5, 5}}, ImageSizeAction -> 
+           "ResizeToFit"], LineIndent -> 0, StripOnInput -> False], {
+         FontSize -> 15, FontFamily -> "Arial"}, Background -> Automatic, 
+         StripOnInput -> False]& ),
+       Editable->True,
+       InterpretationFunction:>(RowBox[{"LineLegend", "[", 
+          RowBox[{
+            RowBox[{"{", 
+              RowBox[{"Directive", "[", 
+                RowBox[{
+                  RowBox[{"PointSize", "[", "0.012833333333333334`", "]"}], 
+                  ",", 
+                  RowBox[{"AbsoluteThickness", "[", "1.6`", "]"}], ",", 
+                  
+                  TemplateBox[<|"color" -> RGBColor[0.5, 0, 0.5]|>, 
+                   "RGBColorSwatchTemplate"]}], "]"}], "}"}], ",", 
+            RowBox[{"{", #, "}"}], ",", 
+            RowBox[{"LegendMarkers", "\[Rule]", 
+              RowBox[{"{", 
+                RowBox[{"{", 
+                  RowBox[{"\"\[FilledUpTriangle]\"", ",", "15"}], "}"}], 
+                "}"}]}], ",", 
+            RowBox[{"Joined", "\[Rule]", 
+              RowBox[{"{", "False", "}"}]}], ",", 
+            RowBox[{"LabelStyle", "\[Rule]", "15"}], ",", 
+            RowBox[{"LegendLayout", "\[Rule]", "\"Column\""}], ",", 
+            RowBox[{"LegendMarkerSize", "\[Rule]", 
+              RowBox[{"{", 
+                RowBox[{"22.5`", ",", "15"}], "}"}]}]}], "]"}]& )], 
+      Scaled[{0.2, 0.87}], ImageScaled[{0.5, 0.5}],
+      BaseStyle->{FontSize -> Larger},
+      FormatType->StandardForm], InsetBox[
+      TemplateBox[{"\"\[Epsilon]=0.1\""},
+       "LineLegend",
+       DisplayFunction->(StyleBox[
+         StyleBox[
+          PaneBox[
+           TagBox[
+            GridBox[{{
+               TagBox[
+                GridBox[{{
+                   GraphicsBox[{{}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[1, 0, 0]], {
+                    InsetBox[
+                    FormBox[
+                    StyleBox["\"\[FilledCircle]\"", 
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[1, 0, 0]], FontSize -> 15, Plain, StripOnInput -> 
+                    False], TraditionalForm], 
+                    NCache[
+                    Scaled[{
+                    Rational[1, 2], 
+                    Rational[1, 2]}], 
+                    Scaled[{0.5, 0.5}]]]}}}, AspectRatio -> Full, 
+                    ImageSize -> {22.5, 15}, PlotRangePadding -> None, 
+                    ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.1] -> Baseline)], #}}, 
+                 GridBoxAlignment -> {
+                  "Columns" -> {Center, Left}, "Rows" -> {{Baseline}}}, 
+                 AutoDelete -> False, 
+                 GridBoxDividers -> {
+                  "Columns" -> {{False}}, "Rows" -> {{False}}}, 
+                 GridBoxItemSize -> {"Columns" -> {{All}}, "Rows" -> {{All}}},
+                  GridBoxSpacings -> {
+                  "Columns" -> {{0.5}}, "Rows" -> {{0.8}}}], "Grid"]}}, 
+             GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+             AutoDelete -> False, 
+             GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{1}}, "Rows" -> {{0}}}], 
+            "Grid"], Alignment -> Left, AppearanceElements -> None, 
+           ImageMargins -> {{5, 5}, {5, 5}}, ImageSizeAction -> 
+           "ResizeToFit"], LineIndent -> 0, StripOnInput -> False], {
+         FontSize -> 15, FontFamily -> "Arial"}, Background -> Automatic, 
+         StripOnInput -> False]& ),
+       Editable->True,
+       InterpretationFunction:>(RowBox[{"LineLegend", "[", 
+          RowBox[{
+            RowBox[{"{", 
+              RowBox[{"Directive", "[", 
+                RowBox[{
+                  RowBox[{"PointSize", "[", "0.012833333333333334`", "]"}], 
+                  ",", 
+                  RowBox[{"AbsoluteThickness", "[", "1.6`", "]"}], ",", 
+                  
+                  TemplateBox[<|"color" -> RGBColor[1, 0, 0]|>, 
+                   "RGBColorSwatchTemplate"]}], "]"}], "}"}], ",", 
+            RowBox[{"{", #, "}"}], ",", 
+            RowBox[{"LegendMarkers", "\[Rule]", 
+              RowBox[{"{", 
+                RowBox[{"{", 
+                  RowBox[{"\"\[FilledCircle]\"", ",", "15"}], "}"}], "}"}]}], 
+            ",", 
+            RowBox[{"Joined", "\[Rule]", 
+              RowBox[{"{", "False", "}"}]}], ",", 
+            RowBox[{"LabelStyle", "\[Rule]", "15"}], ",", 
+            RowBox[{"LegendLayout", "\[Rule]", "\"Column\""}], ",", 
+            RowBox[{"LegendMarkerSize", "\[Rule]", 
+              RowBox[{"{", 
+                RowBox[{"22.5`", ",", "15"}], "}"}]}]}], "]"}]& )], 
+      Scaled[{0.166, 0.63}], ImageScaled[{0.5, 0.5}],
+      BaseStyle->{FontSize -> Larger},
+      FormatType->StandardForm]}},
+   AspectRatio->Full,
+   Axes->{True, True},
+   AxesLabel->{None, None},
+   AxesOrigin->{0, 0},
+   AxesStyle->{
+     Directive[
+      Thickness[0.003], 
+      GrayLevel[0]], 
+     Directive[
+      Thickness[0.003], 
+      GrayLevel[0]]},
+   DisplayFunction->Identity,
+   Frame->{{True, True}, {True, True}},
+   FrameLabel->{{
+      FormBox[
+       StyleBox[
+       "\"-Im\\!\\(\\*StyleBox[\\\"(\\\",FontSlant->\\\"Italic\\\"]\\)\[Omega]\
+\\!\\(\\*StyleBox[\\\"/\\\",FontSlant->\\\"Italic\\\"]\\)\[Beta]\\!\\(\\*\
+StyleBox[\\\")\\\",FontSlant->\\\"Italic\\\"]\\)\"", 20, 
+        GrayLevel[0], StripOnInput -> False], TraditionalForm], None}, {
+      FormBox[
+       StyleBox[
+       "\"Re\\!\\(\\*StyleBox[\\\"(\\\",FontSlant->\\\"Italic\\\"]\\)\[Omega]\
+\\!\\(\\*StyleBox[\\\"/\\\",FontSlant->\\\"Italic\\\"]\\)\[Beta]\\!\\(\\*\
+StyleBox[\\\")\\\",FontSlant->\\\"Italic\\\"]\\)\"", 20, 
+        GrayLevel[0], StripOnInput -> False], TraditionalForm], None}},
+   FrameTicks->{{Automatic, Automatic}, {Automatic, Automatic}},
+   GridLines->{None, None},
+   GridLinesStyle->Directive[
+     GrayLevel[0.5, 0.4]],
+   ImageSize->{420, 300},
+   LabelStyle->{
+     Directive[
+      GrayLevel[0], 17]},
+   Method->{
+    "OptimizePlotMarkers" -> True, "OptimizePlotMarkers" -> True, 
+     "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+         Identity[
+          Part[#, 1]], 
+         Identity[
+          Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+         Identity[
+          Part[#, 1]], 
+         Identity[
+          Part[#, 2]]}& )}},
+   PlotRange->{{-0.1, 1.5}, {0., 1.2}},
+   PlotRangeClipping->True,
+   PlotRangePadding->{{0, 0}, {0, 0}},
+   Prolog->{
+     Thickness[0.001], 
+     LineBox[{{0, 0}, {0, 1.2}}]},
+   Ticks->{Automatic, Automatic}],
+  InterpretTemplate[Legended[
+    Graphics[{{{}, {{{
+          Directive[
+           PointSize[0.012833333333333334`], 
+           AbsoluteThickness[1.6], 
+           GrayLevel[0]], 
+          GeometricTransformation[
+           Inset[
+            Style[
+             Graphics[{
+               Thickness[0.2], 
+               Line[{{0, 0}, {1, 1}}], 
+               Line[{{0, 1}, {1, 0}}]}, ImageSize -> 20], 
+             GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                 PointSize[0.012833333333333334`], 
+                 AbsoluteThickness[1.6], 
+                 GrayLevel[0]]}], {0., 0.}, Automatic, 
+            Offset[13]], {{{0., 0.5}}, {{0., 1.5}}, {{0., 
+           2.5}}}]}}}, {{}, {}}}, {{}, {{{
+          Directive[
+           PointSize[0.012833333333333334`], 
+           AbsoluteThickness[1.6], 
+           RGBColor[0, 0, 1]], 
+          GeometricTransformation[
+           Inset[
+            Style["\[FilledDiamond]", FontSize -> 15], {0., 0.}], {{{0.242234,
+            0.341501}}, {{0.506643, 0.521727}}, {{0.811444, 0.511426}}, {{
+           1.08882, 0.590693}}, {{1.37548, 0.63509}}, {{1.62459, 
+           0.706934}}, {{1.94114, 0.728799}}}]}}}, {{}, {}}}, {{}, {{{
+          Directive[
+           PointSize[0.012833333333333334`], 
+           AbsoluteThickness[1.6], 
+           RGBColor[1, 0, 1]], 
+          GeometricTransformation[
+           Inset[
+            Style["\[FilledSquare]", FontSize -> 15], {0., 0.}], {{{0.122729, 
+           0.459683}}, {{0.521514, 0.806281}}, {{0.766276, 0.831153}}, {{
+           1.12038, 0.869246}}, {{1.40298, 0.941169}}, {{1.72155, 
+           0.985919}}}]}}}, {{}, {}}}, {{}, {{{
+          Directive[
+           PointSize[0.012833333333333334`], 
+           AbsoluteThickness[1.6], 
+           RGBColor[0.5, 0, 0.5]], 
+          GeometricTransformation[
+           Inset[
+            Style["\[FilledUpTriangle]", FontSize -> 15], {0., 0.}], {{{
+           0.0473244, 0.493113}}, {{0.0473244, 
+           0.493113}}}]}}}, {{}, {}}}, {{}, {{{
+          Directive[
+           PointSize[0.012833333333333334`], 
+           AbsoluteThickness[1.6], 
+           RGBColor[1, 0, 0]], 
+          GeometricTransformation[
+           Inset[
+            Style["\[FilledCircle]", FontSize -> 15], {0., 0.}], {{{0.326274, 
+           0.153405}}, {{0.529673, 0.265976}}, {{0.866662, 0.301952}}, {{
+           1.14597, 0.387304}}, {{1.45159, 0.461273}}, {{1.75508, 
+           0.520663}}, {{2.02217, 0.572839}}}]}}}, {{}, {}}}, {{}, {{{}, {}, {
+          Hue[0.67, 0.6, 0.6], 
+          Directive[
+           PointSize[
+            Rational[7, 360]], 
+           AbsoluteThickness[1.6], 
+           GrayLevel[0], 
+           Dashing[{Small, Small}]], 
+          
+          Line[{{0.326274, 0.153405}, {0.242234, 0.341501}, {0.122729, 
+           0.459683}, {0.0473244, 0.493113}, {0., 0.5}}]}}}, {{}, {}}}}, {
+     ImageSize -> {420, 300}, AspectRatio -> Full, DisplayFunction -> 
+      Identity, DisplayFunction -> Identity, AspectRatio -> GoldenRatio^(-1), 
+      Axes -> {True, True}, AxesLabel -> {None, None}, AxesOrigin -> {0, 0}, 
+      AxesStyle -> {
+        Directive[
+         Thickness[0.003], 
+         GrayLevel[0]], 
+        Directive[
+         Thickness[0.003], 
+         GrayLevel[0]]}, DisplayFunction :> Identity, 
+      Frame -> {{True, True}, {True, True}}, FrameLabel -> {{
+         Style[
+         "-Im\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)", 20, 
+          GrayLevel[0]], None}, {
+         Style[
+         "Re\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)", 20, 
+          GrayLevel[0]], None}}, 
+      FrameTicks -> {{Automatic, Automatic}, {Automatic, Automatic}}, 
+      GridLines -> {None, None}, GridLinesStyle -> Directive[
+        GrayLevel[0.5, 0.4]], LabelStyle -> {
+        Directive[
+         GrayLevel[0], 17]}, 
+      Method -> {
+       "OptimizePlotMarkers" -> True, "OptimizePlotMarkers" -> True, 
+        "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+            Identity[
+             Part[#, 1]], 
+            Identity[
+             Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+            Identity[
+             Part[#, 1]], 
+            Identity[
+             Part[#, 2]]}& )}}, PlotRange -> {{-0.1, 1.5}, {0., 1.2}}, 
+      PlotRangeClipping -> True, PlotRangePadding -> {{0, 0}, {0, 0}}, Prolog -> {
+        Thickness[0.001], 
+        Line[{{0, 0}, {0, 1.2}}]}, Ticks -> {Automatic, Automatic}}], 
+    Placed[
+     Unevaluated[
+      Unevaluated[
+       Unevaluated[
+        Unevaluated[
+         Unevaluated[
+          LineLegend[{
+            Directive[
+             PointSize[0.012833333333333334`], 
+             AbsoluteThickness[1.6], 
+             RGBColor[1, 0, 0]]}, {"\[Epsilon]=0.1"}, 
+           LegendMarkers -> {{"\[FilledCircle]", 15}}, Joined -> {False}, 
+           LabelStyle -> 15, LegendLayout -> "Column", 
+           LegendMarkerSize -> {22.5, 15}]]]]]], {0.166, 0.63}, Identity]]& ],
+  AutoDelete->True,
+  Editable->True,
+  SelectWithContents->False,
+  Selectable->True]], "Output",
+ CellChangeTimes->{
+  3.9744961505885086`*^9, 3.974496224257107*^9, 3.9744962719025216`*^9, 
+   3.9744963407492743`*^9, {3.9744963765304823`*^9, 3.9744964547701807`*^9}, 
+   3.974496537301611*^9, {3.974496570901404*^9, 3.974496629671233*^9}, {
+   3.9744966694785395`*^9, 3.9744967002359266`*^9}, {3.974496823998147*^9, 
+   3.974496852847303*^9}, {3.9744969277711535`*^9, 3.9744969912919483`*^9}, 
+   3.97449704241321*^9, 3.974497228988839*^9, 3.9744972894303927`*^9, {
+   3.974497490753314*^9, 3.9744975272333117`*^9}, {3.9744975616752925`*^9, 
+   3.97449761121416*^9}, {3.974497831774336*^9, 3.9744978786070547`*^9}, 
+   3.974793653003072*^9, 3.975559439009117*^9},
+ CellLabel->"Out[12]=",ExpressionUUID->"af2762ae-a7ee-4101-990a-7038059f408f"],
+
+Cell[BoxData["\<\"D:\\\\Data\\\\Documents\\\\Research\\\\Science\
+Research9(dSSpectral Stability of Braneworlds)\\\\\
+Chapter 2\[LongDash]\[LongDash]Effective potential-Spectrum-Time domain\
+evolution\\\\Spectrum calculation\\\\Fixeda=5,n=0.333change\
+varye (using1)\\\\spectrum-varye.eps\"\>"], "Output",
+ CellChangeTimes->{
+  3.9744961505885086`*^9, 3.974496224257107*^9, 3.9744962719025216`*^9, 
+   3.9744963407492743`*^9, {3.9744963765304823`*^9, 3.9744964547701807`*^9}, 
+   3.974496537301611*^9, {3.974496570901404*^9, 3.974496629671233*^9}, {
+   3.9744966694785395`*^9, 3.9744967002359266`*^9}, {3.974496823998147*^9, 
+   3.974496852847303*^9}, {3.9744969277711535`*^9, 3.9744969912919483`*^9}, 
+   3.97449704241321*^9, 3.974497228988839*^9, 3.9744972894303927`*^9, {
+   3.974497490753314*^9, 3.9744975272333117`*^9}, {3.9744975616752925`*^9, 
+   3.97449761121416*^9}, {3.974497831774336*^9, 3.9744978786070547`*^9}, 
+   3.974793653003072*^9, 3.9755594392118635`*^9},
+ CellLabel->"Out[13]=",ExpressionUUID->"e861a384-405b-4f4e-bbe5-b38c0a227fff"]
+}, Open  ]]
+},
+WindowSize->{771.8571428571428, 613.7142857142857},
+WindowMargins->{{103.28571428571428`, Automatic}, {Automatic, 0}},
+FrontEndVersion->"13.0 for Microsoft Windows (64-bit) (2022year2month4\
+day)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"349f3106-f9a8-431a-8e9a-0fb7e94b4e64"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 197, 3, 43, "Input",ExpressionUUID->"6bcc779e-eea4-4bc5-b12f-a2ad59c6680e"],
+Cell[CellGroupData[{
+Cell[780, 27, 2989, 76, 226, "Code",ExpressionUUID->"c119be25-6225-4617-81db-01d59b884b74"],
+Cell[3772, 105, 637, 15, 52, "Output",ExpressionUUID->"dd4e6140-5fde-4c0f-976f-7f6727744f71"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4446, 125, 19175, 485, 650, "Code",ExpressionUUID->"d2a08562-4897-4aba-bfb8-d5adb543d883"],
+Cell[23624, 612, 29539, 670, 317, "Output",ExpressionUUID->"af2762ae-a7ee-4101-990a-7038059f408f"],
+Cell[53166, 1284, 1130, 15, 52, "Output",ExpressionUUID->"e861a384-405b-4f4e-bbe5-b38c0a227fff"]
+}, Open  ]]
+}
+]
+*)
+

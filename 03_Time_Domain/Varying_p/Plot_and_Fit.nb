@@ -1,0 +1,3176 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[    154146,       3168]
+NotebookOptionsPosition[    153024,       3141]
+NotebookOutlinePosition[    153540,       3160]
+CellTagsIndexPosition[    153497,       3157]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{"Quit", "[", "]"}]], "Input",
+ CellLabel->"In[1]:=",ExpressionUUID->"c1978f2e-631c-45b9-b227-8c1d3bb6805c"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Data0", "=", 
+   RowBox[{"ReadList", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"NotebookDirectory", "[", "]"}], "<>", 
+      "\"\<fit-data0.dat\>\""}], ",", 
+     RowBox[{"{", 
+      RowBox[{"{", 
+       RowBox[{"Number", ",", "Number"}], "}"}], "}"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Data1", "=", 
+   RowBox[{"ReadList", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"NotebookDirectory", "[", "]"}], "<>", 
+      "\"\<fit-data0.dat\>\""}], ",", 
+     RowBox[{"{", 
+      RowBox[{"Number", ",", "Number"}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"E0QNMs", "=", 
+   RowBox[{"{", 
+    RowBox[{"{", 
+     RowBox[{"0.437666", ",", "0.297293"}], "}"}], "}"}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.9755726864139757`*^9, 3.9755726958726115`*^9}, {
+  3.97557546087792*^9, 3.9755754796861196`*^9}, {3.97557568311143*^9, 
+  3.975575688992571*^9}, {3.975576506200986*^9, 3.9755765172116113`*^9}, {
+  3.9755765606227217`*^9, 3.9755765807696333`*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"6d04866e-075b-4292-bb74-c9349346abd6"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"crossMarker", "=", 
+   RowBox[{"Graphics", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Thickness", "[", "0.2", "]"}], ",", 
+       RowBox[{"Line", "[", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"0", ",", "0"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"1", ",", "1"}], "}"}]}], "}"}], "]"}], ",", 
+       RowBox[{"Line", "[", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"0", ",", "1"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"1", ",", "0"}], "}"}]}], "}"}], "]"}]}], "}"}], ",", 
+     RowBox[{"ImageSize", "->", "30"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"colors", "=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"ColorData", "[", "\"\<DeepSeaColors\>\"", "]"}], "[", "#", 
+       "]"}], "&"}], "/@", 
+     RowBox[{"Range", "[", 
+      RowBox[{"0", ",", "1", ",", 
+       RowBox[{"1", "/", "60"}]}], "]"}]}]}], ";"}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"PA1", "=", 
+    RowBox[{"ListLinePlot", "[", 
+     RowBox[{"E0QNMs", ",", 
+      RowBox[{"PlotRange", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"0.35", ",", "0.5"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"0.24", ",", "0.35"}], "}"}]}], "}"}]}], ",", "\n", 
+      RowBox[{"PlotMarkers", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"{", 
+         RowBox[{"crossMarker", ",", "15"}], "}"}], "}"}]}], ",", 
+      RowBox[{"PlotStyle", "->", 
+       RowBox[{"{", 
+        RowBox[{"Red", ",", 
+         RowBox[{"Thickness", "[", "0.004", "]"}]}], "}"}]}], ",", 
+      "\[IndentingNewLine]", 
+      RowBox[{"FrameLabel", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\<Re\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}], ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\<-Im\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}]}], "}"}]}], ",", "\n", 
+      RowBox[{"Frame", "->", "True"}], ",", 
+      RowBox[{"LabelStyle", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"Directive", "[", 
+         RowBox[{"Black", ",", "17"}], "]"}], "}"}]}], ",", 
+      RowBox[{"Axes", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"True", ",", "True"}], "}"}]}], ",", "\n", 
+      RowBox[{"AxesStyle", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Directive", "[", 
+          RowBox[{
+           RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}], 
+         ",", 
+         RowBox[{"Directive", "[", 
+          RowBox[{
+           RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}]}], 
+        "}"}]}]}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"PA2", "=", 
+   RowBox[{"ListLinePlot", "[", 
+    RowBox[{"Data0", ",", 
+     RowBox[{"PlotRange", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0.35", ",", "0.5"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0.24", ",", "0.35"}], "}"}]}], "}"}]}], ",", "\n", 
+     RowBox[{"PlotMarkers", "->", 
+      RowBox[{"{", 
+       RowBox[{"\"\<\[FilledCircle]\>\"", ",", "9"}], "}"}]}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"PlotStyle", "->", 
+      RowBox[{"Map", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"Directive", "[", 
+          RowBox[{"#", ",", "Dashed", ",", 
+           RowBox[{"Thickness", "[", "0.004", "]"}]}], "]"}], "&"}], ",", 
+        "colors"}], "]"}]}], ",", "\[IndentingNewLine]", 
+     RowBox[{"FrameLabel", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<Re\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}], ",", 
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<-Im\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}]}], "}"}]}], ",", "\n", 
+     RowBox[{"Frame", "->", "True"}], ",", 
+     RowBox[{"LabelStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"Directive", "[", 
+        RowBox[{"Black", ",", "17"}], "]"}], "}"}]}], ",", 
+     RowBox[{"Axes", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"True", ",", "True"}], "}"}]}], ",", "\n", 
+     RowBox[{"AxesStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Directive", "[", 
+         RowBox[{
+          RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}], 
+        ",", 
+        RowBox[{"Directive", "[", 
+         RowBox[{
+          RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}]}], 
+       "}"}]}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"PA3", "=", 
+    RowBox[{"ListLinePlot", "[", 
+     RowBox[{"Data1", ",", 
+      RowBox[{"PlotRange", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"0.35", ",", "0.5"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"0.24", ",", "0.35"}], "}"}]}], "}"}]}], ",", "\n", 
+      RowBox[{"PlotMarkers", "->", "None"}], ",", 
+      RowBox[{"PlotStyle", "->", 
+       RowBox[{"{", 
+        RowBox[{"Black", ",", "Dashed"}], "}"}]}], ",", "\[IndentingNewLine]", 
+      RowBox[{"FrameLabel", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\<Re\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}], ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\<-Im\!\(\*StyleBox[\"(\",FontSlant->\"Italic\"]\)\[Omega]\!\(\*\
+StyleBox[\"/\",FontSlant->\"Italic\"]\)\[Beta]\!\(\*StyleBox[\")\",FontSlant->\
+\"Italic\"]\)\>\"", ",", "20", ",", "Black"}], "]"}]}], "}"}]}], ",", "\n", 
+      RowBox[{"Frame", "->", "True"}], ",", 
+      RowBox[{"LabelStyle", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"Directive", "[", 
+         RowBox[{"Black", ",", "17"}], "]"}], "}"}]}], ",", 
+      RowBox[{"Axes", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"True", ",", "True"}], "}"}]}], ",", "\n", 
+      RowBox[{"AxesStyle", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Directive", "[", 
+          RowBox[{
+           RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}], 
+         ",", 
+         RowBox[{"Directive", "[", 
+          RowBox[{
+           RowBox[{"Thickness", "[", "0.003", "]"}], ",", "Black"}], "]"}]}], 
+        "}"}]}]}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"PA123", "=", 
+   RowBox[{"Show", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"PA3", ",", "PA2", ",", "PA1"}], "}"}], ",", 
+     RowBox[{"ImageSize", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"420", ",", "300"}], "}"}]}], ",", 
+     RowBox[{"AspectRatio", "\[Rule]", "Full"}]}], "]"}]}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]"}], "Input",
+ CellChangeTimes->{{3.9755727719554825`*^9, 3.975572833742589*^9}, {
+   3.97557298776639*^9, 3.9755730037812924`*^9}, {3.9755740840977545`*^9, 
+   3.9755740897196608`*^9}, {3.9755742052604723`*^9, 
+   3.9755742089239635`*^9}, {3.9755744790690365`*^9, 3.975574479960004*^9}, {
+   3.9755753605506134`*^9, 3.9755753615928755`*^9}, {3.9755754567394614`*^9, 
+   3.97557545752185*^9}, {3.9755754946734204`*^9, 3.9755755010647507`*^9}, {
+   3.975575630252305*^9, 3.975575666032496*^9}, {3.975575701814746*^9, 
+   3.975575721460853*^9}, {3.9755757853371162`*^9, 3.9755758128236437`*^9}, {
+   3.9755758669491234`*^9, 3.9755758934939137`*^9}, 3.9755759448460693`*^9, {
+   3.9755759790790873`*^9, 3.9755759888639402`*^9}, {3.97557605963787*^9, 
+   3.9755761207726483`*^9}, {3.975576156439495*^9, 3.9755761965064545`*^9}, {
+   3.975576266676338*^9, 3.975576304285677*^9}, 3.9755764557706785`*^9, 
+   3.9755765436535378`*^9, {3.975576595026631*^9, 3.9755766319940233`*^9}, 
+   3.9755768798656845`*^9, {3.9755769472353325`*^9, 3.9755769561226416`*^9}, 
+   3.9755769871323395`*^9, {3.9755770555805416`*^9, 3.9755770632803507`*^9}, {
+   3.9755772410636215`*^9, 3.9755773251038527`*^9}, {3.975577472635541*^9, 
+   3.975577575992367*^9}, {3.9755779208758116`*^9, 3.9755779209660263`*^9}, {
+   3.975578279684557*^9, 3.975578301950308*^9}, {3.9755783488183956`*^9, 
+   3.975578512988522*^9}},
+ CellLabel->"In[4]:=",ExpressionUUID->"ea0f0f2d-ffda-4524-8899-68f6e251940b"],
+
+Cell[BoxData[
+ GraphicsBox[{{{}, {{}, {}, 
+     {GrayLevel[0], PointSize[
+       NCache[
+        Rational[1, 60], 0.016666666666666666`]], AbsoluteThickness[1.6], 
+      Dashing[{Small, Small}], LineBox[CompressedData["
+1:eJwVkXlQ1HUYxlcShEbGhAwBgTAwZBYYZUfRFp5NUGIgoeUSFDmG5VRXrgQE
+QpZpASEPSIMiAQmtZQjT5FSR+5jR37ELC3yXCCZJDocEOSKxn3+8885n3vd5
+32fmsYyQiiVaPB7Pmau3XeznemtZrkbuVu0s+KoQoufgUvWnGhYmiUVNH7AQ
+nSzM0/SokV/a4ZFfQ2Np+3H3gAI1Vs7t3BDMUtht0Wh31U+NOE2qU2UMhSD7
+s21dB9SIXOdvtTtE4Vj78skWkRqvc/c9dvOgkPHocINZnBoeyWrSIqXQJJmq
+SburhotlgjCrloJY6Suu3z4Ma41IFrFKwWf8buVvJcMIsqkSDnxBY1sxX/7M
+cgTT2uay7js0Nn8/URPSPIKew1aSr7YxMN0cbzAXOIqMcLMPZ1IZiLLi9RwW
+R5GiI51WDDF4eVpy/HweQV565hYHOxY7n5wSzulrEGbCExiksLgv2f97WaYG
+p9MP9g4qWNyqr/W3oTWIsfDtpZ6y+FQm1Hr6zhi+26UDvQkWd1SDy9WGY/A5
+EBha/IyFWancpUxrDFtWVbeHJlkMx9alnB/UoHF2LWxknMWM7kxn73UNdqQl
+hAm5eUervvGstwbVb3Q7n8+xOHPjV375Jg2OFU29P8ZTYqC78r2pLoLYgvmf
+m4yVuOyYxvRfIqgrX1PcFiihk5Q+6RpDkJPM6xF9rsSQttnXX/oQlEUv2O4N
+VSK8TW4+7U6woaFsoD9KCYVp2/0eLwJrVrXoH66EX9ehF5YnCLp3p7wK5fTG
+P16zP5pIwBs1iBuzVcJRK/qS+CLBVJt8ct8aC/eaqKyImwR/S/temTxm4fhm
+V1RQA4FouHtCkM0i2ygz3pTze1Qc6q0QsvjI6F3PrgGCyKJspyv/MrDy9LWv
+4PjjinHv8AcMWgUPRePcvvmpwNQqOQPq3MwNt1YCZiGtsDOYQdXD4qh79QR2
+cX1n9+xnsPFgec6LagLPTRWF2TsYrEVK+QFlBDaxrU0NegwKctqDR68QXEjq
++zb/NY35M0aaFc5/jHOYbf4Sjdy/IhVtXP4BOkO1Pgs0mv+76DgvJ9CjSnJ+
+eEnjnwQ3T918AqeKP2QnuHmal5dawumf0P6CB4s0+gUyUdA3BFczpSG23L0Z
+mbnhJ9w/P31qznOZxkhURm9GMYFhrdXedY7z+Kr2eyUEbvZJ14+s0AiOnrX/
+ieON10oi3/KePvcJZ27/eXP8Ep/jmx11qtLLBL8Ya8/actzSRFmvFnL5Jw8E
+R3PsWunS0cj5v5Bo17nMccWj9YnPcglCqSKd0VUa/wOEh/cT
+       "]]}}, {{}, {}}}, {{}, {{{}, {}, 
+      {RGBColor[0.16791, 0., 0.301671], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.3832987912586009, 0.3332060557043166}, {0.3832987912586009,
+         0.3332060557043166}}]}, 
+      {RGBColor[0.1771036, 0.0040508133333333335`, 0.3216894666666667], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.38877159187918214`, 0.2982620126062176}, {
+        0.38877159187918214`, 0.2982620126062176}}]}, 
+      {RGBColor[0.1862972, 0.008101626666666667, 0.3417079333333334], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.387198813770258, 0.2757895679809726}, {0.387198813770258, 
+        0.2757895679809726}}]}, 
+      {RGBColor[0.1954908, 0.01215244, 0.3617264], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.3834434220156163, 0.26289987669758785`}, {
+        0.3834434220156163, 0.26289987669758785`}}]}, 
+      {RGBColor[0.2046844, 0.016203253333333334`, 0.3817448666666667], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.3801618048168956, 0.25638609423500347`}, {
+        0.3801618048168956, 0.25638609423500347`}}]}, 
+      {RGBColor[
+       0.21387799999999998`, 0.020254066666666667`, 0.40176333333333336`], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.3785261515883796, 0.2540390651447295}, {0.3785261515883796,
+         0.2540390651447295}}]}, 
+      {RGBColor[0.22307159999999998`, 0.02430488, 0.42178180000000004`], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.37895092271995656`, 0.25447195881322654`}, {
+        0.37895092271995656`, 0.25447195881322654`}}]}, 
+      {RGBColor[0.2322652, 0.028355693333333334`, 0.4418002666666667], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.3814768113870668, 0.25681969229646434`}, {
+        0.3814768113870668, 0.25681969229646434`}}]}, 
+      {RGBColor[
+       0.24145879999999997`, 0.03240650666666667, 0.46181873333333334`], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.38595429705818735`, 0.2605281439068853}, {
+        0.38595429705818735`, 0.2605281439068853}}]}, 
+      {RGBColor[0.2506524, 0.03645732, 0.4818372], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.3921318820933425, 0.2652212411662325}, {0.3921318820933425,
+         0.2652212411662325}}]}, 
+      {RGBColor[
+       0.25984599999999997`, 0.040508133333333335`, 0.5018556666666667], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.39970079222940047`, 0.27061730309708804`}, {
+        0.39970079222940047`, 0.27061730309708804`}}]}, 
+      {RGBColor[0.2690396, 0.04455894666666667, 0.5218741333333333], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.40831912232015216`, 0.2764755516473928}, {
+        0.40831912232015216`, 0.2764755516473928}}]}, 
+      {RGBColor[0.27823319999999996`, 0.04860976, 0.5418926000000001], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4176248674142904, 0.28256211163633477`}, {
+        0.4176248674142904, 0.28256211163633477`}}]}, 
+      {RGBColor[0.2874268, 0.052660573333333335`, 0.5619110666666667], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4272415809502392, 0.288630277025298}, {0.4272415809502392, 
+        0.288630277025298}}]}, 
+      {RGBColor[0.2966204, 0.05671138666666667, 0.5819295333333334], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4367787925711788, 0.29441354650416623`}, {
+        0.4367787925711788, 0.29441354650416623`}}]}, 
+      {RGBColor[0.305814, 0.0607622, 0.601948], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44583019185458206`, 0.299632802130795}, {
+        0.44583019185458206`, 0.299632802130795}}]}, 
+      {RGBColor[0.3011218, 0.07855472, 0.6173708666666667], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4539750185096826, 0.3040204532448225}, {0.4539750185096826,
+         0.3040204532448225}}]}, 
+      {RGBColor[0.29642959999999996`, 0.09634724, 0.6327937333333333], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4607912797633519, 0.3073632197719352}, {0.4607912797633519,
+         0.3073632197719352}}]}, 
+      {RGBColor[0.2917374, 0.11413976, 0.6482166], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.46589096419007564`, 0.3095590549751166}, {
+        0.46589096419007564`, 0.3095590549751166}}]}, 
+      {RGBColor[0.2870452, 0.13193228, 0.6636394666666667], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.46898246019741313`, 0.31067114977541044`}, {
+        0.46898246019741313`, 0.31067114977541044`}}]}, 
+      {RGBColor[0.28235299999999997`, 0.1497248, 0.6790623333333333], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4699489994339628, 0.31094822226159113`}, {
+        0.4699489994339628, 0.31094822226159113`}}]}, 
+      {RGBColor[0.2776608, 0.16751732000000003`, 0.6944852], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4689088450089843, 0.3107813977038782}, {0.4689088450089843,
+         0.3107813977038782}}]}, 
+      {RGBColor[0.2729686, 0.18530984, 0.7099080666666667], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4662159585219832, 0.31059894057370796`}, {
+        0.4662159585219832, 0.31059894057370796`}}]}, 
+      {RGBColor[
+       0.26827639999999997`, 0.20310235999999998`, 0.7253309333333333], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4623891757038467, 0.31074437540327593`}, {
+        0.4623891757038467, 0.31074437540327593`}}]}, 
+      {RGBColor[0.2635842, 0.22089488000000002`, 0.7407538], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4580030674614585, 0.311396066132142}, {0.4580030674614585, 
+        0.311396066132142}}]}, 
+      {RGBColor[0.258892, 0.2386874, 0.7561766666666667], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.45358971942777415`, 0.31255294839339376`}, {
+        0.45358971942777415`, 0.31255294839339376`}}]}, 
+      {RGBColor[0.2541998, 0.25647992, 0.7715995333333333], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44957901596272326`, 0.31407014461198074`}, {
+        0.44957901596272326`, 0.31407014461198074`}}]}, 
+      {RGBColor[0.2495076, 0.27427244, 0.7870224], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44627638391539737`, 0.31571404261782277`}, {
+        0.44627638391539737`, 0.31571404261782277`}}]}, 
+      {RGBColor[0.2448154, 0.29206496000000004`, 0.8024452666666667], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44386384215049224`, 0.3172151511551605}, {
+        0.44386384215049224`, 0.3172151511551605}}]}, 
+      {RGBColor[0.24012319999999998`, 0.30985748, 0.8178681333333333], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44241107079514336`, 0.31831030077375433`}, {
+        0.44241107079514336`, 0.31831030077375433`}}]}, 
+      {RGBColor[0.235431, 0.32765, 0.833291], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.441889314474798, 0.31877393611181054`}, {0.441889314474798,
+         0.31877393611181054`}}]}, 
+      {RGBColor[0.23855726666666666`, 0.3499312, 0.8426104], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4421862873718349, 0.31844090375607187`}, {
+        0.4421862873718349, 0.31844090375607187`}}]}, 
+      {RGBColor[0.24168353333333334`, 0.3722124, 0.8519298], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4431233240857939, 0.3172225853965326}, {0.4431233240857939,
+         0.3172225853965326}}]}, 
+      {RGBColor[0.2448098, 0.3944936, 0.8612492], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4444766478504519, 0.31511650427584925`}, {
+        0.4444766478504519, 0.31511650427584925`}}]}, 
+      {RGBColor[0.24793606666666668`, 0.4167748, 0.8705686], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44600357059610757`, 0.31220791072611437`}, {
+        0.44600357059610757`, 0.31220791072611437`}}]}, 
+      {RGBColor[0.25106233333333333`, 0.439056, 0.879888], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44747221320958314`, 0.30866121294616145`}, {
+        0.44747221320958314`, 0.30866121294616145`}}]}, 
+      {RGBColor[0.2541886, 0.4613372, 0.8892074], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44869074798406244`, 0.30470010896842226`}, {
+        0.44869074798406244`, 0.30470010896842226`}}]}, 
+      {RGBColor[0.25731486666666664`, 0.4836184, 0.8985268], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44953046318948253`, 0.30057795287328737`}, {
+        0.44953046318948253`, 0.30057795287328737`}}]}, 
+      {RGBColor[0.26044113333333335`, 0.5058996, 0.9078462], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4499371750647347, 0.2965434123782045}, {0.4499371750647347,
+         0.2965434123782045}}]}, 
+      {RGBColor[0.2635674, 0.5281808, 0.9171656], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44992832683526474`, 0.2928088455250894}, {
+        0.44992832683526474`, 0.2928088455250894}}]}, 
+      {RGBColor[0.26669366666666666`, 0.550462, 0.926485], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4495773918395789, 0.289528481980314}, {0.4495773918395789, 
+        0.289528481980314}}]}, 
+      {RGBColor[0.2698199333333333, 0.5727432, 0.9358044], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44899097077529593`, 0.2867900249328247}, {
+        0.44899097077529593`, 0.2867900249328247}}]}, 
+      {RGBColor[0.2729462, 0.5950244, 0.9451238], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44828519837663283`, 0.2846187211449969}, {
+        0.44828519837663283`, 0.2846187211449969}}]}, 
+      {RGBColor[0.2760724666666667, 0.6173056, 0.9544432], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.447566630890748, 0.2829896329204657}, {0.447566630890748, 
+        0.2829896329204657}}]}, 
+      {RGBColor[0.27919873333333334`, 0.6395868, 0.9637626], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4469199594437467, 0.28184311998633627`}, {
+        0.4469199594437467, 0.28184311998633627`}}]}, 
+      {RGBColor[0.282325, 0.661868, 0.973082], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4464023958517279, 0.2810996973765257}, {0.4464023958517279,
+         0.2810996973765257}}]}, 
+      {RGBColor[0.31497406666666666`, 0.6793848, 0.9747900666666667], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4460432204339062, 0.28067235124850365`}, {
+        0.4460432204339062, 0.28067235124850365`}}]}, 
+      {RGBColor[0.34762313333333333`, 0.6969016, 0.9764981333333334], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44584671724040725`, 0.28047577742481644`}, {
+        0.44584671724040725`, 0.28047577742481644`}}]}, 
+      {RGBColor[0.3802722, 0.7144184, 0.9782062], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4457970145594562, 0.28043282272415176`}, {
+        0.4457970145594562, 0.28043282272415176`}}]}, 
+      {RGBColor[0.4129212666666666, 0.7319352, 0.9799142666666667], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4458637938530777, 0.28047860029483074`}, {
+        0.4458637938530777, 0.28047860029483074`}}]}, 
+      {RGBColor[0.4455703333333333, 0.749452, 0.9816223333333334], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4460081684384885, 0.2805626879774338}, {0.4460081684384885,
+         0.2805626879774338}}]}, 
+      {RGBColor[0.4782194, 0.7669688, 0.9833304], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4461882715230102, 0.2806497490364218}, {0.4461882715230102,
+         0.2806497490364218}}]}, 
+      {RGBColor[0.5108684666666666, 0.7844856, 0.9850384666666667], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44636418215855994`, 0.2807187864675218}, {
+        0.44636418215855994`, 0.2807187864675218}}]}, 
+      {RGBColor[0.5435175333333333, 0.8020024, 0.9867465333333333], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4465019185896445, 0.2807612886123831}, {0.4465019185896445,
+         0.2807612886123831}}]}, 
+      {RGBColor[0.5761666, 0.8195192, 0.9884546], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44657629992134007`, 0.2807785490992709}, {
+        0.44657629992134007`, 0.2807785490992709}}]}, 
+      {RGBColor[0.6088156666666666, 0.837036, 0.9901626666666666], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4465725858914219, 0.2807785017233473}, {0.4465725858914219,
+         0.2807785017233473}}]}, 
+      {RGBColor[0.6414647333333333, 0.8545528, 0.9918707333333333], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44648692224213266`, 0.2807724386647537}, {
+        0.44648692224213266`, 0.2807724386647537}}]}, 
+      {RGBColor[0.6741138, 0.8720696, 0.9935788], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4463257395500994, 0.2807719521410045}, {0.4463257395500994,
+         0.2807719521410045}}]}, 
+      {RGBColor[0.7067628666666667, 0.8895864, 0.9952868666666667], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44610432331947053`, 0.28078636042284316`}, {
+        0.44610432331947053`, 0.28078636042284316`}}]}, 
+      {RGBColor[0.7394119333333333, 0.9071032, 0.9969949333333333], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.4458448321043031, 0.28082079084359896`}, {
+        0.4458448321043031, 0.28082079084359896`}}]}, 
+      {RGBColor[0.772061, 0.92462, 0.998703], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], 
+       LineBox[{{0.44557401816836695`, 0.28087497367892483`}, {
+        0.44557401816836695`, 0.28087497367892483`}}]}}, {
+      {RGBColor[0.16791, 0., 0.301671], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.3832987912586009, 
+        0.3332060557043166}}, {{0.3832987912586009, 0.3332060557043166}}}]}, 
+      {RGBColor[0.1771036, 0.0040508133333333335`, 0.3216894666666667], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.38877159187918214`, 
+        0.2982620126062176}}, {{0.38877159187918214`, 0.2982620126062176}}}]}, 
+      {RGBColor[0.1862972, 0.008101626666666667, 0.3417079333333334], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.387198813770258, 
+        0.2757895679809726}}, {{0.387198813770258, 0.2757895679809726}}}]}, 
+      {RGBColor[0.1954908, 0.01215244, 0.3617264], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.3834434220156163, 
+        0.26289987669758785`}}, {{0.3834434220156163, 
+        0.26289987669758785`}}}]}, 
+      {RGBColor[0.2046844, 0.016203253333333334`, 0.3817448666666667], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.3801618048168956, 
+        0.25638609423500347`}}, {{0.3801618048168956, 
+        0.25638609423500347`}}}]}, 
+      {RGBColor[
+       0.21387799999999998`, 0.020254066666666667`, 0.40176333333333336`], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.3785261515883796, 
+        0.2540390651447295}}, {{0.3785261515883796, 0.2540390651447295}}}]}, 
+      {RGBColor[0.22307159999999998`, 0.02430488, 0.42178180000000004`], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.37895092271995656`, 
+        0.25447195881322654`}}, {{0.37895092271995656`, 
+        0.25447195881322654`}}}]}, 
+      {RGBColor[0.2322652, 0.028355693333333334`, 0.4418002666666667], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.3814768113870668, 
+        0.25681969229646434`}}, {{0.3814768113870668, 
+        0.25681969229646434`}}}]}, 
+      {RGBColor[
+       0.24145879999999997`, 0.03240650666666667, 0.46181873333333334`], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.38595429705818735`, 
+        0.2605281439068853}}, {{0.38595429705818735`, 0.2605281439068853}}}]}, 
+      {RGBColor[0.2506524, 0.03645732, 0.4818372], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.3921318820933425, 
+        0.2652212411662325}}, {{0.3921318820933425, 0.2652212411662325}}}]}, 
+      {RGBColor[
+       0.25984599999999997`, 0.040508133333333335`, 0.5018556666666667], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.39970079222940047`, 
+        0.27061730309708804`}}, {{0.39970079222940047`, 
+        0.27061730309708804`}}}]}, 
+      {RGBColor[0.2690396, 0.04455894666666667, 0.5218741333333333], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.40831912232015216`, 
+        0.2764755516473928}}, {{0.40831912232015216`, 0.2764755516473928}}}]}, 
+      {RGBColor[0.27823319999999996`, 0.04860976, 0.5418926000000001], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4176248674142904, 
+        0.28256211163633477`}}, {{0.4176248674142904, 
+        0.28256211163633477`}}}]}, 
+      {RGBColor[0.2874268, 0.052660573333333335`, 0.5619110666666667], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4272415809502392, 
+        0.288630277025298}}, {{0.4272415809502392, 0.288630277025298}}}]}, 
+      {RGBColor[0.2966204, 0.05671138666666667, 0.5819295333333334], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4367787925711788, 
+        0.29441354650416623`}}, {{0.4367787925711788, 
+        0.29441354650416623`}}}]}, 
+      {RGBColor[0.305814, 0.0607622, 0.601948], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44583019185458206`, 
+        0.299632802130795}}, {{0.44583019185458206`, 0.299632802130795}}}]}, 
+      {RGBColor[0.3011218, 0.07855472, 0.6173708666666667], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4539750185096826, 
+        0.3040204532448225}}, {{0.4539750185096826, 0.3040204532448225}}}]}, 
+      {RGBColor[0.29642959999999996`, 0.09634724, 0.6327937333333333], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4607912797633519, 
+        0.3073632197719352}}, {{0.4607912797633519, 0.3073632197719352}}}]}, 
+      {RGBColor[0.2917374, 0.11413976, 0.6482166], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.46589096419007564`, 
+        0.3095590549751166}}, {{0.46589096419007564`, 0.3095590549751166}}}]}, 
+      {RGBColor[0.2870452, 0.13193228, 0.6636394666666667], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.46898246019741313`, 
+        0.31067114977541044`}}, {{0.46898246019741313`, 
+        0.31067114977541044`}}}]}, 
+      {RGBColor[0.28235299999999997`, 0.1497248, 0.6790623333333333], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4699489994339628, 
+        0.31094822226159113`}}, {{0.4699489994339628, 
+        0.31094822226159113`}}}]}, 
+      {RGBColor[0.2776608, 0.16751732000000003`, 0.6944852], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4689088450089843, 
+        0.3107813977038782}}, {{0.4689088450089843, 0.3107813977038782}}}]}, 
+      {RGBColor[0.2729686, 0.18530984, 0.7099080666666667], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4662159585219832, 
+        0.31059894057370796`}}, {{0.4662159585219832, 
+        0.31059894057370796`}}}]}, 
+      {RGBColor[
+       0.26827639999999997`, 0.20310235999999998`, 0.7253309333333333], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4623891757038467, 
+        0.31074437540327593`}}, {{0.4623891757038467, 
+        0.31074437540327593`}}}]}, 
+      {RGBColor[0.2635842, 0.22089488000000002`, 0.7407538], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4580030674614585, 
+        0.311396066132142}}, {{0.4580030674614585, 0.311396066132142}}}]}, 
+      {RGBColor[0.258892, 0.2386874, 0.7561766666666667], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.45358971942777415`, 
+        0.31255294839339376`}}, {{0.45358971942777415`, 
+        0.31255294839339376`}}}]}, 
+      {RGBColor[0.2541998, 0.25647992, 0.7715995333333333], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44957901596272326`, 
+        0.31407014461198074`}}, {{0.44957901596272326`, 
+        0.31407014461198074`}}}]}, 
+      {RGBColor[0.2495076, 0.27427244, 0.7870224], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44627638391539737`, 
+        0.31571404261782277`}}, {{0.44627638391539737`, 
+        0.31571404261782277`}}}]}, 
+      {RGBColor[0.2448154, 0.29206496000000004`, 0.8024452666666667], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44386384215049224`, 
+        0.3172151511551605}}, {{0.44386384215049224`, 0.3172151511551605}}}]}, 
+      {RGBColor[0.24012319999999998`, 0.30985748, 0.8178681333333333], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44241107079514336`, 
+        0.31831030077375433`}}, {{0.44241107079514336`, 
+        0.31831030077375433`}}}]}, 
+      {RGBColor[0.235431, 0.32765, 0.833291], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.441889314474798, 
+        0.31877393611181054`}}, {{0.441889314474798, 
+        0.31877393611181054`}}}]}, 
+      {RGBColor[0.23855726666666666`, 0.3499312, 0.8426104], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4421862873718349, 
+        0.31844090375607187`}}, {{0.4421862873718349, 
+        0.31844090375607187`}}}]}, 
+      {RGBColor[0.24168353333333334`, 0.3722124, 0.8519298], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4431233240857939, 
+        0.3172225853965326}}, {{0.4431233240857939, 0.3172225853965326}}}]}, 
+      {RGBColor[0.2448098, 0.3944936, 0.8612492], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4444766478504519, 
+        0.31511650427584925`}}, {{0.4444766478504519, 
+        0.31511650427584925`}}}]}, 
+      {RGBColor[0.24793606666666668`, 0.4167748, 0.8705686], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44600357059610757`, 
+        0.31220791072611437`}}, {{0.44600357059610757`, 
+        0.31220791072611437`}}}]}, 
+      {RGBColor[0.25106233333333333`, 0.439056, 0.879888], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44747221320958314`, 
+        0.30866121294616145`}}, {{0.44747221320958314`, 
+        0.30866121294616145`}}}]}, 
+      {RGBColor[0.2541886, 0.4613372, 0.8892074], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44869074798406244`, 
+        0.30470010896842226`}}, {{0.44869074798406244`, 
+        0.30470010896842226`}}}]}, 
+      {RGBColor[0.25731486666666664`, 0.4836184, 0.8985268], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44953046318948253`, 
+        0.30057795287328737`}}, {{0.44953046318948253`, 
+        0.30057795287328737`}}}]}, 
+      {RGBColor[0.26044113333333335`, 0.5058996, 0.9078462], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4499371750647347, 
+        0.2965434123782045}}, {{0.4499371750647347, 0.2965434123782045}}}]}, 
+      {RGBColor[0.2635674, 0.5281808, 0.9171656], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44992832683526474`, 
+        0.2928088455250894}}, {{0.44992832683526474`, 0.2928088455250894}}}]}, 
+      {RGBColor[0.26669366666666666`, 0.550462, 0.926485], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4495773918395789, 
+        0.289528481980314}}, {{0.4495773918395789, 0.289528481980314}}}]}, 
+      {RGBColor[0.2698199333333333, 0.5727432, 0.9358044], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44899097077529593`, 
+        0.2867900249328247}}, {{0.44899097077529593`, 0.2867900249328247}}}]}, 
+      {RGBColor[0.2729462, 0.5950244, 0.9451238], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44828519837663283`, 
+        0.2846187211449969}}, {{0.44828519837663283`, 0.2846187211449969}}}]}, 
+      {RGBColor[0.2760724666666667, 0.6173056, 0.9544432], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.447566630890748, 
+        0.2829896329204657}}, {{0.447566630890748, 0.2829896329204657}}}]}, 
+      {RGBColor[0.27919873333333334`, 0.6395868, 0.9637626], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4469199594437467, 
+        0.28184311998633627`}}, {{0.4469199594437467, 
+        0.28184311998633627`}}}]}, 
+      {RGBColor[0.282325, 0.661868, 0.973082], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4464023958517279, 
+        0.2810996973765257}}, {{0.4464023958517279, 0.2810996973765257}}}]}, 
+      {RGBColor[0.31497406666666666`, 0.6793848, 0.9747900666666667], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4460432204339062, 
+        0.28067235124850365`}}, {{0.4460432204339062, 
+        0.28067235124850365`}}}]}, 
+      {RGBColor[0.34762313333333333`, 0.6969016, 0.9764981333333334], 
+       PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44584671724040725`, 
+        0.28047577742481644`}}, {{0.44584671724040725`, 
+        0.28047577742481644`}}}]}, 
+      {RGBColor[0.3802722, 0.7144184, 0.9782062], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4457970145594562, 
+        0.28043282272415176`}}, {{0.4457970145594562, 
+        0.28043282272415176`}}}]}, 
+      {RGBColor[0.4129212666666666, 0.7319352, 0.9799142666666667], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4458637938530777, 
+        0.28047860029483074`}}, {{0.4458637938530777, 
+        0.28047860029483074`}}}]}, 
+      {RGBColor[0.4455703333333333, 0.749452, 0.9816223333333334], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4460081684384885, 
+        0.2805626879774338}}, {{0.4460081684384885, 0.2805626879774338}}}]}, 
+      {RGBColor[0.4782194, 0.7669688, 0.9833304], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4461882715230102, 
+        0.2806497490364218}}, {{0.4461882715230102, 0.2806497490364218}}}]}, 
+      {RGBColor[0.5108684666666666, 0.7844856, 0.9850384666666667], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44636418215855994`, 
+        0.2807187864675218}}, {{0.44636418215855994`, 0.2807187864675218}}}]}, 
+      {RGBColor[0.5435175333333333, 0.8020024, 0.9867465333333333], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4465019185896445, 
+        0.2807612886123831}}, {{0.4465019185896445, 0.2807612886123831}}}]}, 
+      {RGBColor[0.5761666, 0.8195192, 0.9884546], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44657629992134007`, 
+        0.2807785490992709}}, {{0.44657629992134007`, 0.2807785490992709}}}]}, 
+      {RGBColor[0.6088156666666666, 0.837036, 0.9901626666666666], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4465725858914219, 
+        0.2807785017233473}}, {{0.4465725858914219, 0.2807785017233473}}}]}, 
+      {RGBColor[0.6414647333333333, 0.8545528, 0.9918707333333333], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44648692224213266`, 
+        0.2807724386647537}}, {{0.44648692224213266`, 0.2807724386647537}}}]}, 
+      {RGBColor[0.6741138, 0.8720696, 0.9935788], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4463257395500994, 
+        0.2807719521410045}}, {{0.4463257395500994, 0.2807719521410045}}}]}, 
+      {RGBColor[0.7067628666666667, 0.8895864, 0.9952868666666667], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44610432331947053`, 
+        0.28078636042284316`}}, {{0.44610432331947053`, 
+        0.28078636042284316`}}}]}, 
+      {RGBColor[0.7394119333333333, 0.9071032, 0.9969949333333333], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.4458448321043031, 
+        0.28082079084359896`}}, {{0.4458448321043031, 
+        0.28082079084359896`}}}]}, 
+      {RGBColor[0.772061, 0.92462, 0.998703], PointSize[
+        NCache[
+         Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+       Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+         StyleBox["\<\"\[FilledCircle]\"\>",
+          StripOnInput->False,
+          FontSize->9], {0., 0.}], {{{0.44557401816836695`, 
+        0.28087497367892483`}}, {{0.44557401816836695`, 
+        0.28087497367892483`}}}]}}}, {{}, {}}}, {{}, {{{}, {}, 
+      {RGBColor[1, 0, 0], PointSize[
+        NCache[
+         Rational[7, 360], 0.019444444444444445`]], Thickness[0.004], 
+       LineBox[{{0.437666, 0.297293}, {0.437666, 0.297293}}]}}, 
+     {RGBColor[1, 0, 0], PointSize[
+       NCache[
+        Rational[7, 360], 0.019444444444444445`]], Thickness[0.004], 
+      GeometricTransformationBox[InsetBox[
+        FormBox[
+         StyleBox[
+          GraphicsBox[
+           {Thickness[0.2], LineBox[{{0, 0}, {1, 1}}], 
+            LineBox[{{0, 1}, {1, 0}}]},
+           ImageSize->30],
+          StripOnInput->False,
+          GraphicsBoxOptions->{DefaultBaseStyle->Directive[
+            PointSize[
+             Rational[7, 360]], 
+            AbsoluteThickness[1.6], 
+            RGBColor[1, 0, 0], 
+            Thickness[0.004]]}],
+         TraditionalForm], {0., 0.}, Automatic, Offset[15]], {{{0.437666, 
+       0.297293}}, {{0.437666, 0.297293}}}]}}, {{}, {}}}},
+  AspectRatio->Full,
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0.35000000000000075`, 0.24000000000000052`},
+  AxesStyle->{
+    Directive[
+     Thickness[0.003], 
+     GrayLevel[0]], 
+    Directive[
+     Thickness[0.003], 
+     GrayLevel[0]]},
+  DisplayFunction->Identity,
+  Frame->{{True, True}, {True, True}},
+  FrameLabel->{{
+     FormBox[
+      StyleBox[
+      "\"-Im\\!\\(\\*StyleBox[\\\"(\\\",FontSlant->\\\"Italic\\\"]\\)\[Omega]\
+\\!\\(\\*StyleBox[\\\"/\\\",FontSlant->\\\"Italic\\\"]\\)\[Beta]\\!\\(\\*\
+StyleBox[\\\")\\\",FontSlant->\\\"Italic\\\"]\\)\"", 20, 
+       GrayLevel[0], StripOnInput -> False], TraditionalForm], None}, {
+     FormBox[
+      StyleBox[
+      "\"Re\\!\\(\\*StyleBox[\\\"(\\\",FontSlant->\\\"Italic\\\"]\\)\[Omega]\\\
+!\\(\\*StyleBox[\\\"/\\\",FontSlant->\\\"Italic\\\"]\\)\[Beta]\\!\\(\\*\
+StyleBox[\\\")\\\",FontSlant->\\\"Italic\\\"]\\)\"", 20, 
+       GrayLevel[0], StripOnInput -> False], TraditionalForm], None}},
+  FrameTicks->{{Automatic, Automatic}, {Automatic, Automatic}},
+  GridLines->{None, None},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  ImageSize->{420, 300},
+  LabelStyle->{
+    Directive[
+     GrayLevel[0], 17]},
+  Method->{
+   "OptimizePlotMarkers" -> True, "OptimizePlotMarkers" -> True, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        Identity[
+         Part[#, 1]], 
+        Identity[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        Identity[
+         Part[#, 1]], 
+        Identity[
+         Part[#, 2]]}& )}},
+  PlotRange->{{0.35, 0.5}, {0.24, 0.35}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{0, 0}, {0, 0}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{
+  3.97557292028026*^9, {3.97557297886153*^9, 3.975573004190339*^9}, 
+   3.9755740917835884`*^9, 3.9755742134542274`*^9, 3.9755744807161274`*^9, {
+   3.975575666734889*^9, 3.975575721795402*^9}, 3.975575813969105*^9, {
+   3.975575867968107*^9, 3.9755758942778444`*^9}, 3.975575946539323*^9, 
+   3.975575990188525*^9, {3.975576091197401*^9, 3.9755761087103605`*^9}, {
+   3.975576179247817*^9, 3.9755761968439684`*^9}, {3.9755762707914095`*^9, 
+   3.9755763249336376`*^9}, 3.9755764566915655`*^9, {3.975576525960938*^9, 
+   3.9755765454706793`*^9}, {3.9755766351323028`*^9, 3.975576640973888*^9}, 
+   3.975576882044668*^9, {3.9755769479218936`*^9, 3.9755769580175295`*^9}, 
+   3.9755769887652783`*^9, {3.9755770568555164`*^9, 3.975577063737466*^9}, {
+   3.9755772442506537`*^9, 3.9755772726872945`*^9}, 3.9755773286554155`*^9, {
+   3.9755774423368034`*^9, 3.9755775767768126`*^9}, 3.9755778324836206`*^9, 
+   3.975577877773579*^9, 3.975577924819859*^9, 3.9755780355776668`*^9, {
+   3.9755782808546047`*^9, 3.9755783029155483`*^9}, {3.97557834995359*^9, 
+   3.975578514004071*^9}, 3.9755820798845897`*^9},
+ CellLabel->"Out[9]=",ExpressionUUID->"32625e83-f1cf-4e33-be55-c54bef736218"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"cbar", "=", 
+   RowBox[{"BarLegend", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"colors", ",", 
+       RowBox[{"{", 
+        RowBox[{"3", ",", "15"}], "}"}]}], "}"}], ",", 
+     RowBox[{"LegendLabel", "->", 
+      RowBox[{"Placed", "[", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<\!\(\*SubscriptBox[StyleBox[RowBox[{\"\[Beta]\", \
+StyleBox[\"t\",FontSlant->\"Italic\"]}]], \"fit\"]\)\>\"", ",", "20", ",", 
+          "Black"}], "]"}], ",", "Right"}], "]"}]}], ",", 
+     RowBox[{"LegendMarkerSize", "->", "260"}], ",", 
+     RowBox[{"LabelStyle", "->", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", "17"}], "]"}]}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Plotend", "=", 
+   RowBox[{"Grid", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"{", 
+       RowBox[{"PA123", ",", 
+        RowBox[{"Spacer", "[", "15", "]"}], ",", "cbar"}], "}"}], "}"}], ",", 
+     RowBox[{"Alignment", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"Bottom", ",", "Bottom"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"Top", ",", "Top"}], "}"}]}], "}"}]}]}], "]"}]}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"Export", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"NotebookDirectory", "[", "]"}], "<>", 
+    "\"\<fit-timedomain-frequencydomain.eps\>\""}], ",", "Plotend", ",", 
+   "\"\<EPS\>\""}], "]"}]}], "Input",
+ CellChangeTimes->{{3.975574864951224*^9, 3.9755748872759833`*^9}, 
+   3.9755749456016254`*^9, {3.975575013484825*^9, 3.975575048699314*^9}, {
+   3.9755751084603853`*^9, 3.975575170284484*^9}, {3.975577077190806*^9, 
+   3.975577089558195*^9}, {3.975577963237218*^9, 3.9755779753843274`*^9}, {
+   3.975578005609762*^9, 3.975578137447465*^9}, {3.975578183083745*^9, 
+   3.975578211380327*^9}, {3.97557855122876*^9, 3.9755787136499596`*^9}, {
+   3.975579156162631*^9, 3.9755791757423697`*^9}, {3.9755793531229877`*^9, 
+   3.97557947907388*^9}, {3.975579526667963*^9, 3.9755795551495876`*^9}, {
+   3.975579586111492*^9, 3.975579684560455*^9}, {3.9755797973518734`*^9, 
+   3.975579817869732*^9}, {3.9755798976425867`*^9, 3.975579898149314*^9}, {
+   3.975579989174701*^9, 3.97558011593736*^9}, {3.975580151916151*^9, 
+   3.9755801831831455`*^9}, {3.975580228566848*^9, 3.9755802863831224`*^9}, {
+   3.9755820262904873`*^9, 3.975582035937398*^9}, 3.975582098171526*^9},
+ CellLabel->"In[13]:=",ExpressionUUID->"1515b9f6-28e0-45c8-a260-5263dc39a2f2"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     GraphicsBox[{{{}, {{}, {}, 
+         {GrayLevel[0], PointSize[
+           NCache[
+            Rational[1, 60], 0.016666666666666666`]], AbsoluteThickness[1.6], 
+          Dashing[{Small, Small}], LineBox[CompressedData["
+1:eJwVkXlQ1HUYxlcShEbGhAwBgTAwZBYYZUfRFp5NUGIgoeUSFDmG5VRXrgQE
+QpZpASEPSIMiAQmtZQjT5FSR+5jR37ELC3yXCCZJDocEOSKxn3+8885n3vd5
+32fmsYyQiiVaPB7Pmau3XeznemtZrkbuVu0s+KoQoufgUvWnGhYmiUVNH7AQ
+nSzM0/SokV/a4ZFfQ2Np+3H3gAI1Vs7t3BDMUtht0Wh31U+NOE2qU2UMhSD7
+s21dB9SIXOdvtTtE4Vj78skWkRqvc/c9dvOgkPHocINZnBoeyWrSIqXQJJmq
+SburhotlgjCrloJY6Suu3z4Ma41IFrFKwWf8buVvJcMIsqkSDnxBY1sxX/7M
+cgTT2uay7js0Nn8/URPSPIKew1aSr7YxMN0cbzAXOIqMcLMPZ1IZiLLi9RwW
+R5GiI51WDDF4eVpy/HweQV565hYHOxY7n5wSzulrEGbCExiksLgv2f97WaYG
+p9MP9g4qWNyqr/W3oTWIsfDtpZ6y+FQm1Hr6zhi+26UDvQkWd1SDy9WGY/A5
+EBha/IyFWancpUxrDFtWVbeHJlkMx9alnB/UoHF2LWxknMWM7kxn73UNdqQl
+hAm5eUervvGstwbVb3Q7n8+xOHPjV375Jg2OFU29P8ZTYqC78r2pLoLYgvmf
+m4yVuOyYxvRfIqgrX1PcFiihk5Q+6RpDkJPM6xF9rsSQttnXX/oQlEUv2O4N
+VSK8TW4+7U6woaFsoD9KCYVp2/0eLwJrVrXoH66EX9ehF5YnCLp3p7wK5fTG
+P16zP5pIwBs1iBuzVcJRK/qS+CLBVJt8ct8aC/eaqKyImwR/S/temTxm4fhm
+V1RQA4FouHtCkM0i2ygz3pTze1Qc6q0QsvjI6F3PrgGCyKJspyv/MrDy9LWv
+4PjjinHv8AcMWgUPRePcvvmpwNQqOQPq3MwNt1YCZiGtsDOYQdXD4qh79QR2
+cX1n9+xnsPFgec6LagLPTRWF2TsYrEVK+QFlBDaxrU0NegwKctqDR68QXEjq
++zb/NY35M0aaFc5/jHOYbf4Sjdy/IhVtXP4BOkO1Pgs0mv+76DgvJ9CjSnJ+
+eEnjnwQ3T918AqeKP2QnuHmal5dawumf0P6CB4s0+gUyUdA3BFczpSG23L0Z
+mbnhJ9w/P31qznOZxkhURm9GMYFhrdXedY7z+Kr2eyUEbvZJ14+s0AiOnrX/
+ieON10oi3/KePvcJZ27/eXP8Ep/jmx11qtLLBL8Ya8/actzSRFmvFnL5Jw8E
+R3PsWunS0cj5v5Bo17nMccWj9YnPcglCqSKd0VUa/wOEh/cT
+           "]]}}, {{}, {}}}, {{}, {{{}, {}, 
+          {RGBColor[0.16791, 0., 0.301671], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.3832987912586009, 0.3332060557043166}, {
+            0.3832987912586009, 0.3332060557043166}}]}, 
+          {RGBColor[0.1771036, 0.0040508133333333335`, 0.3216894666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.38877159187918214`, 0.2982620126062176}, {
+            0.38877159187918214`, 0.2982620126062176}}]}, 
+          {RGBColor[0.1862972, 0.008101626666666667, 0.3417079333333334], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.387198813770258, 0.2757895679809726}, {
+            0.387198813770258, 0.2757895679809726}}]}, 
+          {RGBColor[0.1954908, 0.01215244, 0.3617264], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.3834434220156163, 0.26289987669758785`}, {
+            0.3834434220156163, 0.26289987669758785`}}]}, 
+          {RGBColor[0.2046844, 0.016203253333333334`, 0.3817448666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.3801618048168956, 0.25638609423500347`}, {
+            0.3801618048168956, 0.25638609423500347`}}]}, 
+          {RGBColor[
+           0.21387799999999998`, 0.020254066666666667`, 0.40176333333333336`],
+            PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.3785261515883796, 0.2540390651447295}, {
+            0.3785261515883796, 0.2540390651447295}}]}, 
+          {RGBColor[0.22307159999999998`, 0.02430488, 0.42178180000000004`], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.37895092271995656`, 0.25447195881322654`}, {
+            0.37895092271995656`, 0.25447195881322654`}}]}, 
+          {RGBColor[0.2322652, 0.028355693333333334`, 0.4418002666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.3814768113870668, 0.25681969229646434`}, {
+            0.3814768113870668, 0.25681969229646434`}}]}, 
+          {RGBColor[
+           0.24145879999999997`, 0.03240650666666667, 0.46181873333333334`], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.38595429705818735`, 0.2605281439068853}, {
+            0.38595429705818735`, 0.2605281439068853}}]}, 
+          {RGBColor[0.2506524, 0.03645732, 0.4818372], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.3921318820933425, 0.2652212411662325}, {
+            0.3921318820933425, 0.2652212411662325}}]}, 
+          {RGBColor[
+           0.25984599999999997`, 0.040508133333333335`, 0.5018556666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.39970079222940047`, 0.27061730309708804`}, {
+            0.39970079222940047`, 0.27061730309708804`}}]}, 
+          {RGBColor[0.2690396, 0.04455894666666667, 0.5218741333333333], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.40831912232015216`, 0.2764755516473928}, {
+            0.40831912232015216`, 0.2764755516473928}}]}, 
+          {RGBColor[0.27823319999999996`, 0.04860976, 0.5418926000000001], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4176248674142904, 0.28256211163633477`}, {
+            0.4176248674142904, 0.28256211163633477`}}]}, 
+          {RGBColor[0.2874268, 0.052660573333333335`, 0.5619110666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4272415809502392, 0.288630277025298}, {
+            0.4272415809502392, 0.288630277025298}}]}, 
+          {RGBColor[0.2966204, 0.05671138666666667, 0.5819295333333334], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4367787925711788, 0.29441354650416623`}, {
+            0.4367787925711788, 0.29441354650416623`}}]}, 
+          {RGBColor[0.305814, 0.0607622, 0.601948], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44583019185458206`, 0.299632802130795}, {
+            0.44583019185458206`, 0.299632802130795}}]}, 
+          {RGBColor[0.3011218, 0.07855472, 0.6173708666666667], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4539750185096826, 0.3040204532448225}, {
+            0.4539750185096826, 0.3040204532448225}}]}, 
+          {RGBColor[0.29642959999999996`, 0.09634724, 0.6327937333333333], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4607912797633519, 0.3073632197719352}, {
+            0.4607912797633519, 0.3073632197719352}}]}, 
+          {RGBColor[0.2917374, 0.11413976, 0.6482166], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.46589096419007564`, 0.3095590549751166}, {
+            0.46589096419007564`, 0.3095590549751166}}]}, 
+          {RGBColor[0.2870452, 0.13193228, 0.6636394666666667], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.46898246019741313`, 0.31067114977541044`}, {
+            0.46898246019741313`, 0.31067114977541044`}}]}, 
+          {RGBColor[0.28235299999999997`, 0.1497248, 0.6790623333333333], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4699489994339628, 0.31094822226159113`}, {
+            0.4699489994339628, 0.31094822226159113`}}]}, 
+          {RGBColor[0.2776608, 0.16751732000000003`, 0.6944852], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4689088450089843, 0.3107813977038782}, {
+            0.4689088450089843, 0.3107813977038782}}]}, 
+          {RGBColor[0.2729686, 0.18530984, 0.7099080666666667], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4662159585219832, 0.31059894057370796`}, {
+            0.4662159585219832, 0.31059894057370796`}}]}, 
+          {RGBColor[
+           0.26827639999999997`, 0.20310235999999998`, 0.7253309333333333], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4623891757038467, 0.31074437540327593`}, {
+            0.4623891757038467, 0.31074437540327593`}}]}, 
+          {RGBColor[0.2635842, 0.22089488000000002`, 0.7407538], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4580030674614585, 0.311396066132142}, {
+            0.4580030674614585, 0.311396066132142}}]}, 
+          {RGBColor[0.258892, 0.2386874, 0.7561766666666667], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.45358971942777415`, 0.31255294839339376`}, {
+            0.45358971942777415`, 0.31255294839339376`}}]}, 
+          {RGBColor[0.2541998, 0.25647992, 0.7715995333333333], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44957901596272326`, 0.31407014461198074`}, {
+            0.44957901596272326`, 0.31407014461198074`}}]}, 
+          {RGBColor[0.2495076, 0.27427244, 0.7870224], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44627638391539737`, 0.31571404261782277`}, {
+            0.44627638391539737`, 0.31571404261782277`}}]}, 
+          {RGBColor[0.2448154, 0.29206496000000004`, 0.8024452666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44386384215049224`, 0.3172151511551605}, {
+            0.44386384215049224`, 0.3172151511551605}}]}, 
+          {RGBColor[0.24012319999999998`, 0.30985748, 0.8178681333333333], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44241107079514336`, 0.31831030077375433`}, {
+            0.44241107079514336`, 0.31831030077375433`}}]}, 
+          {RGBColor[0.235431, 0.32765, 0.833291], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.441889314474798, 0.31877393611181054`}, {
+            0.441889314474798, 0.31877393611181054`}}]}, 
+          {RGBColor[0.23855726666666666`, 0.3499312, 0.8426104], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4421862873718349, 0.31844090375607187`}, {
+            0.4421862873718349, 0.31844090375607187`}}]}, 
+          {RGBColor[0.24168353333333334`, 0.3722124, 0.8519298], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4431233240857939, 0.3172225853965326}, {
+            0.4431233240857939, 0.3172225853965326}}]}, 
+          {RGBColor[0.2448098, 0.3944936, 0.8612492], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4444766478504519, 0.31511650427584925`}, {
+            0.4444766478504519, 0.31511650427584925`}}]}, 
+          {RGBColor[0.24793606666666668`, 0.4167748, 0.8705686], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44600357059610757`, 0.31220791072611437`}, {
+            0.44600357059610757`, 0.31220791072611437`}}]}, 
+          {RGBColor[0.25106233333333333`, 0.439056, 0.879888], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44747221320958314`, 0.30866121294616145`}, {
+            0.44747221320958314`, 0.30866121294616145`}}]}, 
+          {RGBColor[0.2541886, 0.4613372, 0.8892074], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44869074798406244`, 0.30470010896842226`}, {
+            0.44869074798406244`, 0.30470010896842226`}}]}, 
+          {RGBColor[0.25731486666666664`, 0.4836184, 0.8985268], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44953046318948253`, 0.30057795287328737`}, {
+            0.44953046318948253`, 0.30057795287328737`}}]}, 
+          {RGBColor[0.26044113333333335`, 0.5058996, 0.9078462], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4499371750647347, 0.2965434123782045}, {
+            0.4499371750647347, 0.2965434123782045}}]}, 
+          {RGBColor[0.2635674, 0.5281808, 0.9171656], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44992832683526474`, 0.2928088455250894}, {
+            0.44992832683526474`, 0.2928088455250894}}]}, 
+          {RGBColor[0.26669366666666666`, 0.550462, 0.926485], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4495773918395789, 0.289528481980314}, {
+            0.4495773918395789, 0.289528481980314}}]}, 
+          {RGBColor[0.2698199333333333, 0.5727432, 0.9358044], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44899097077529593`, 0.2867900249328247}, {
+            0.44899097077529593`, 0.2867900249328247}}]}, 
+          {RGBColor[0.2729462, 0.5950244, 0.9451238], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44828519837663283`, 0.2846187211449969}, {
+            0.44828519837663283`, 0.2846187211449969}}]}, 
+          {RGBColor[0.2760724666666667, 0.6173056, 0.9544432], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.447566630890748, 0.2829896329204657}, {
+            0.447566630890748, 0.2829896329204657}}]}, 
+          {RGBColor[0.27919873333333334`, 0.6395868, 0.9637626], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4469199594437467, 0.28184311998633627`}, {
+            0.4469199594437467, 0.28184311998633627`}}]}, 
+          {RGBColor[0.282325, 0.661868, 0.973082], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4464023958517279, 0.2810996973765257}, {
+            0.4464023958517279, 0.2810996973765257}}]}, 
+          {RGBColor[0.31497406666666666`, 0.6793848, 0.9747900666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4460432204339062, 0.28067235124850365`}, {
+            0.4460432204339062, 0.28067235124850365`}}]}, 
+          {RGBColor[0.34762313333333333`, 0.6969016, 0.9764981333333334], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44584671724040725`, 0.28047577742481644`}, {
+            0.44584671724040725`, 0.28047577742481644`}}]}, 
+          {RGBColor[0.3802722, 0.7144184, 0.9782062], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4457970145594562, 0.28043282272415176`}, {
+            0.4457970145594562, 0.28043282272415176`}}]}, 
+          {RGBColor[0.4129212666666666, 0.7319352, 0.9799142666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4458637938530777, 0.28047860029483074`}, {
+            0.4458637938530777, 0.28047860029483074`}}]}, 
+          {RGBColor[0.4455703333333333, 0.749452, 0.9816223333333334], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4460081684384885, 0.2805626879774338}, {
+            0.4460081684384885, 0.2805626879774338}}]}, 
+          {RGBColor[0.4782194, 0.7669688, 0.9833304], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4461882715230102, 0.2806497490364218}, {
+            0.4461882715230102, 0.2806497490364218}}]}, 
+          {RGBColor[0.5108684666666666, 0.7844856, 0.9850384666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44636418215855994`, 0.2807187864675218}, {
+            0.44636418215855994`, 0.2807187864675218}}]}, 
+          {RGBColor[0.5435175333333333, 0.8020024, 0.9867465333333333], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4465019185896445, 0.2807612886123831}, {
+            0.4465019185896445, 0.2807612886123831}}]}, 
+          {RGBColor[0.5761666, 0.8195192, 0.9884546], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44657629992134007`, 0.2807785490992709}, {
+            0.44657629992134007`, 0.2807785490992709}}]}, 
+          {RGBColor[0.6088156666666666, 0.837036, 0.9901626666666666], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4465725858914219, 0.2807785017233473}, {
+            0.4465725858914219, 0.2807785017233473}}]}, 
+          {RGBColor[0.6414647333333333, 0.8545528, 0.9918707333333333], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44648692224213266`, 0.2807724386647537}, {
+            0.44648692224213266`, 0.2807724386647537}}]}, 
+          {RGBColor[0.6741138, 0.8720696, 0.9935788], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4463257395500994, 0.2807719521410045}, {
+            0.4463257395500994, 0.2807719521410045}}]}, 
+          {RGBColor[0.7067628666666667, 0.8895864, 0.9952868666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44610432331947053`, 0.28078636042284316`}, {
+            0.44610432331947053`, 0.28078636042284316`}}]}, 
+          {RGBColor[0.7394119333333333, 0.9071032, 0.9969949333333333], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.4458448321043031, 0.28082079084359896`}, {
+            0.4458448321043031, 0.28082079084359896`}}]}, 
+          {RGBColor[0.772061, 0.92462, 0.998703], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], 
+           LineBox[{{0.44557401816836695`, 0.28087497367892483`}, {
+            0.44557401816836695`, 0.28087497367892483`}}]}}, {
+          {RGBColor[0.16791, 0., 0.301671], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.3832987912586009, 
+            0.3332060557043166}}, {{0.3832987912586009, 
+            0.3332060557043166}}}]}, 
+          {RGBColor[0.1771036, 0.0040508133333333335`, 0.3216894666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.38877159187918214`, 
+            0.2982620126062176}}, {{0.38877159187918214`, 
+            0.2982620126062176}}}]}, 
+          {RGBColor[0.1862972, 0.008101626666666667, 0.3417079333333334], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.387198813770258, 
+            0.2757895679809726}}, {{0.387198813770258, 
+            0.2757895679809726}}}]}, 
+          {RGBColor[0.1954908, 0.01215244, 0.3617264], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.3834434220156163, 
+            0.26289987669758785`}}, {{0.3834434220156163, 
+            0.26289987669758785`}}}]}, 
+          {RGBColor[0.2046844, 0.016203253333333334`, 0.3817448666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.3801618048168956, 
+            0.25638609423500347`}}, {{0.3801618048168956, 
+            0.25638609423500347`}}}]}, 
+          {RGBColor[
+           0.21387799999999998`, 0.020254066666666667`, 0.40176333333333336`],
+            PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.3785261515883796, 
+            0.2540390651447295}}, {{0.3785261515883796, 
+            0.2540390651447295}}}]}, 
+          {RGBColor[0.22307159999999998`, 0.02430488, 0.42178180000000004`], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.37895092271995656`, 
+            0.25447195881322654`}}, {{0.37895092271995656`, 
+            0.25447195881322654`}}}]}, 
+          {RGBColor[0.2322652, 0.028355693333333334`, 0.4418002666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.3814768113870668, 
+            0.25681969229646434`}}, {{0.3814768113870668, 
+            0.25681969229646434`}}}]}, 
+          {RGBColor[
+           0.24145879999999997`, 0.03240650666666667, 0.46181873333333334`], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.38595429705818735`, 
+            0.2605281439068853}}, {{0.38595429705818735`, 
+            0.2605281439068853}}}]}, 
+          {RGBColor[0.2506524, 0.03645732, 0.4818372], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.3921318820933425, 
+            0.2652212411662325}}, {{0.3921318820933425, 
+            0.2652212411662325}}}]}, 
+          {RGBColor[
+           0.25984599999999997`, 0.040508133333333335`, 0.5018556666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.39970079222940047`, 
+            0.27061730309708804`}}, {{0.39970079222940047`, 
+            0.27061730309708804`}}}]}, 
+          {RGBColor[0.2690396, 0.04455894666666667, 0.5218741333333333], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.40831912232015216`, 
+            0.2764755516473928}}, {{0.40831912232015216`, 
+            0.2764755516473928}}}]}, 
+          {RGBColor[0.27823319999999996`, 0.04860976, 0.5418926000000001], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4176248674142904, 
+            0.28256211163633477`}}, {{0.4176248674142904, 
+            0.28256211163633477`}}}]}, 
+          {RGBColor[0.2874268, 0.052660573333333335`, 0.5619110666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4272415809502392, 
+            0.288630277025298}}, {{0.4272415809502392, 0.288630277025298}}}]}, 
+          {RGBColor[0.2966204, 0.05671138666666667, 0.5819295333333334], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4367787925711788, 
+            0.29441354650416623`}}, {{0.4367787925711788, 
+            0.29441354650416623`}}}]}, 
+          {RGBColor[0.305814, 0.0607622, 0.601948], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44583019185458206`, 
+            0.299632802130795}}, {{0.44583019185458206`, 
+            0.299632802130795}}}]}, 
+          {RGBColor[0.3011218, 0.07855472, 0.6173708666666667], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4539750185096826, 
+            0.3040204532448225}}, {{0.4539750185096826, 
+            0.3040204532448225}}}]}, 
+          {RGBColor[0.29642959999999996`, 0.09634724, 0.6327937333333333], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4607912797633519, 
+            0.3073632197719352}}, {{0.4607912797633519, 
+            0.3073632197719352}}}]}, 
+          {RGBColor[0.2917374, 0.11413976, 0.6482166], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.46589096419007564`, 
+            0.3095590549751166}}, {{0.46589096419007564`, 
+            0.3095590549751166}}}]}, 
+          {RGBColor[0.2870452, 0.13193228, 0.6636394666666667], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.46898246019741313`, 
+            0.31067114977541044`}}, {{0.46898246019741313`, 
+            0.31067114977541044`}}}]}, 
+          {RGBColor[0.28235299999999997`, 0.1497248, 0.6790623333333333], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4699489994339628, 
+            0.31094822226159113`}}, {{0.4699489994339628, 
+            0.31094822226159113`}}}]}, 
+          {RGBColor[0.2776608, 0.16751732000000003`, 0.6944852], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4689088450089843, 
+            0.3107813977038782}}, {{0.4689088450089843, 
+            0.3107813977038782}}}]}, 
+          {RGBColor[0.2729686, 0.18530984, 0.7099080666666667], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4662159585219832, 
+            0.31059894057370796`}}, {{0.4662159585219832, 
+            0.31059894057370796`}}}]}, 
+          {RGBColor[
+           0.26827639999999997`, 0.20310235999999998`, 0.7253309333333333], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4623891757038467, 
+            0.31074437540327593`}}, {{0.4623891757038467, 
+            0.31074437540327593`}}}]}, 
+          {RGBColor[0.2635842, 0.22089488000000002`, 0.7407538], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4580030674614585, 
+            0.311396066132142}}, {{0.4580030674614585, 0.311396066132142}}}]}, 
+          {RGBColor[0.258892, 0.2386874, 0.7561766666666667], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.45358971942777415`, 
+            0.31255294839339376`}}, {{0.45358971942777415`, 
+            0.31255294839339376`}}}]}, 
+          {RGBColor[0.2541998, 0.25647992, 0.7715995333333333], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44957901596272326`, 
+            0.31407014461198074`}}, {{0.44957901596272326`, 
+            0.31407014461198074`}}}]}, 
+          {RGBColor[0.2495076, 0.27427244, 0.7870224], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44627638391539737`, 
+            0.31571404261782277`}}, {{0.44627638391539737`, 
+            0.31571404261782277`}}}]}, 
+          {RGBColor[0.2448154, 0.29206496000000004`, 0.8024452666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44386384215049224`, 
+            0.3172151511551605}}, {{0.44386384215049224`, 
+            0.3172151511551605}}}]}, 
+          {RGBColor[0.24012319999999998`, 0.30985748, 0.8178681333333333], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44241107079514336`, 
+            0.31831030077375433`}}, {{0.44241107079514336`, 
+            0.31831030077375433`}}}]}, 
+          {RGBColor[0.235431, 0.32765, 0.833291], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.441889314474798, 
+            0.31877393611181054`}}, {{0.441889314474798, 
+            0.31877393611181054`}}}]}, 
+          {RGBColor[0.23855726666666666`, 0.3499312, 0.8426104], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4421862873718349, 
+            0.31844090375607187`}}, {{0.4421862873718349, 
+            0.31844090375607187`}}}]}, 
+          {RGBColor[0.24168353333333334`, 0.3722124, 0.8519298], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4431233240857939, 
+            0.3172225853965326}}, {{0.4431233240857939, 
+            0.3172225853965326}}}]}, 
+          {RGBColor[0.2448098, 0.3944936, 0.8612492], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4444766478504519, 
+            0.31511650427584925`}}, {{0.4444766478504519, 
+            0.31511650427584925`}}}]}, 
+          {RGBColor[0.24793606666666668`, 0.4167748, 0.8705686], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44600357059610757`, 
+            0.31220791072611437`}}, {{0.44600357059610757`, 
+            0.31220791072611437`}}}]}, 
+          {RGBColor[0.25106233333333333`, 0.439056, 0.879888], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44747221320958314`, 
+            0.30866121294616145`}}, {{0.44747221320958314`, 
+            0.30866121294616145`}}}]}, 
+          {RGBColor[0.2541886, 0.4613372, 0.8892074], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44869074798406244`, 
+            0.30470010896842226`}}, {{0.44869074798406244`, 
+            0.30470010896842226`}}}]}, 
+          {RGBColor[0.25731486666666664`, 0.4836184, 0.8985268], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44953046318948253`, 
+            0.30057795287328737`}}, {{0.44953046318948253`, 
+            0.30057795287328737`}}}]}, 
+          {RGBColor[0.26044113333333335`, 0.5058996, 0.9078462], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4499371750647347, 
+            0.2965434123782045}}, {{0.4499371750647347, 
+            0.2965434123782045}}}]}, 
+          {RGBColor[0.2635674, 0.5281808, 0.9171656], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44992832683526474`, 
+            0.2928088455250894}}, {{0.44992832683526474`, 
+            0.2928088455250894}}}]}, 
+          {RGBColor[0.26669366666666666`, 0.550462, 0.926485], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4495773918395789, 
+            0.289528481980314}}, {{0.4495773918395789, 0.289528481980314}}}]}, 
+          {RGBColor[0.2698199333333333, 0.5727432, 0.9358044], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44899097077529593`, 
+            0.2867900249328247}}, {{0.44899097077529593`, 
+            0.2867900249328247}}}]}, 
+          {RGBColor[0.2729462, 0.5950244, 0.9451238], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44828519837663283`, 
+            0.2846187211449969}}, {{0.44828519837663283`, 
+            0.2846187211449969}}}]}, 
+          {RGBColor[0.2760724666666667, 0.6173056, 0.9544432], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.447566630890748, 
+            0.2829896329204657}}, {{0.447566630890748, 
+            0.2829896329204657}}}]}, 
+          {RGBColor[0.27919873333333334`, 0.6395868, 0.9637626], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4469199594437467, 
+            0.28184311998633627`}}, {{0.4469199594437467, 
+            0.28184311998633627`}}}]}, 
+          {RGBColor[0.282325, 0.661868, 0.973082], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4464023958517279, 
+            0.2810996973765257}}, {{0.4464023958517279, 
+            0.2810996973765257}}}]}, 
+          {RGBColor[0.31497406666666666`, 0.6793848, 0.9747900666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4460432204339062, 
+            0.28067235124850365`}}, {{0.4460432204339062, 
+            0.28067235124850365`}}}]}, 
+          {RGBColor[0.34762313333333333`, 0.6969016, 0.9764981333333334], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44584671724040725`, 
+            0.28047577742481644`}}, {{0.44584671724040725`, 
+            0.28047577742481644`}}}]}, 
+          {RGBColor[0.3802722, 0.7144184, 0.9782062], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4457970145594562, 
+            0.28043282272415176`}}, {{0.4457970145594562, 
+            0.28043282272415176`}}}]}, 
+          {RGBColor[0.4129212666666666, 0.7319352, 0.9799142666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4458637938530777, 
+            0.28047860029483074`}}, {{0.4458637938530777, 
+            0.28047860029483074`}}}]}, 
+          {RGBColor[0.4455703333333333, 0.749452, 0.9816223333333334], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4460081684384885, 
+            0.2805626879774338}}, {{0.4460081684384885, 
+            0.2805626879774338}}}]}, 
+          {RGBColor[0.4782194, 0.7669688, 0.9833304], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4461882715230102, 
+            0.2806497490364218}}, {{0.4461882715230102, 
+            0.2806497490364218}}}]}, 
+          {RGBColor[0.5108684666666666, 0.7844856, 0.9850384666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44636418215855994`, 
+            0.2807187864675218}}, {{0.44636418215855994`, 
+            0.2807187864675218}}}]}, 
+          {RGBColor[0.5435175333333333, 0.8020024, 0.9867465333333333], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4465019185896445, 
+            0.2807612886123831}}, {{0.4465019185896445, 
+            0.2807612886123831}}}]}, 
+          {RGBColor[0.5761666, 0.8195192, 0.9884546], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44657629992134007`, 
+            0.2807785490992709}}, {{0.44657629992134007`, 
+            0.2807785490992709}}}]}, 
+          {RGBColor[0.6088156666666666, 0.837036, 0.9901626666666666], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4465725858914219, 
+            0.2807785017233473}}, {{0.4465725858914219, 
+            0.2807785017233473}}}]}, 
+          {RGBColor[0.6414647333333333, 0.8545528, 0.9918707333333333], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44648692224213266`, 
+            0.2807724386647537}}, {{0.44648692224213266`, 
+            0.2807724386647537}}}]}, 
+          {RGBColor[0.6741138, 0.8720696, 0.9935788], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4463257395500994, 
+            0.2807719521410045}}, {{0.4463257395500994, 
+            0.2807719521410045}}}]}, 
+          {RGBColor[0.7067628666666667, 0.8895864, 0.9952868666666667], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44610432331947053`, 
+            0.28078636042284316`}}, {{0.44610432331947053`, 
+            0.28078636042284316`}}}]}, 
+          {RGBColor[0.7394119333333333, 0.9071032, 0.9969949333333333], 
+           PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.4458448321043031, 
+            0.28082079084359896`}}, {{0.4458448321043031, 
+            0.28082079084359896`}}}]}, 
+          {RGBColor[0.772061, 0.92462, 0.998703], PointSize[
+            NCache[
+             Rational[1, 60], 0.016666666666666666`]], Thickness[0.004], 
+           Dashing[{Small, Small}], GeometricTransformationBox[InsetBox[
+             StyleBox["\<\"\[FilledCircle]\"\>",
+              StripOnInput->False,
+              FontSize->9], {0., 0.}], {{{0.44557401816836695`, 
+            0.28087497367892483`}}, {{0.44557401816836695`, 
+            0.28087497367892483`}}}]}}}, {{}, {}}}, {{}, {{{}, {}, 
+          {RGBColor[1, 0, 0], PointSize[
+            NCache[
+             Rational[7, 360], 0.019444444444444445`]], Thickness[0.004], 
+           LineBox[{{0.437666, 0.297293}, {0.437666, 0.297293}}]}}, 
+         {RGBColor[1, 0, 0], PointSize[
+           NCache[
+            Rational[7, 360], 0.019444444444444445`]], Thickness[0.004], 
+          GeometricTransformationBox[InsetBox[
+            FormBox[
+             StyleBox[
+              GraphicsBox[
+               {Thickness[0.2], LineBox[{{0, 0}, {1, 1}}], 
+                LineBox[{{0, 1}, {1, 0}}]},
+               ImageSize->30],
+              StripOnInput->False,
+              GraphicsBoxOptions->{DefaultBaseStyle->Directive[
+                PointSize[
+                 Rational[7, 360]], 
+                AbsoluteThickness[1.6], 
+                RGBColor[1, 0, 0], 
+                Thickness[0.004]]}],
+             TraditionalForm], {0., 0.}, Automatic, Offset[15]], {{{0.437666, 
+           0.297293}}, {{0.437666, 0.297293}}}]}}, {{}, {}}}},
+      AspectRatio->Full,
+      Axes->{True, True},
+      AxesLabel->{None, None},
+      AxesOrigin->{0.35000000000000075`, 0.24000000000000052`},
+      AxesStyle->{
+        Directive[
+         Thickness[0.003], 
+         GrayLevel[0]], 
+        Directive[
+         Thickness[0.003], 
+         GrayLevel[0]]},
+      DisplayFunction->Identity,
+      Frame->{{True, True}, {True, True}},
+      FrameLabel->{{
+         FormBox[
+          StyleBox[
+          "\"-Im\\!\\(\\*StyleBox[\\\"(\\\",FontSlant->\\\"Italic\\\"]\\)\
+\[Omega]\\!\\(\\*StyleBox[\\\"/\\\",FontSlant->\\\"Italic\\\"]\\)\[Beta]\\!\\(\
+\\*StyleBox[\\\")\\\",FontSlant->\\\"Italic\\\"]\\)\"", 20, 
+           GrayLevel[0], StripOnInput -> False], TraditionalForm], None}, {
+         FormBox[
+          StyleBox[
+          "\"Re\\!\\(\\*StyleBox[\\\"(\\\",FontSlant->\\\"Italic\\\"]\\)\
+\[Omega]\\!\\(\\*StyleBox[\\\"/\\\",FontSlant->\\\"Italic\\\"]\\)\[Beta]\\!\\(\
+\\*StyleBox[\\\")\\\",FontSlant->\\\"Italic\\\"]\\)\"", 20, 
+           GrayLevel[0], StripOnInput -> False], TraditionalForm], None}},
+      FrameTicks->{{Automatic, Automatic}, {Automatic, Automatic}},
+      GridLines->{None, None},
+      GridLinesStyle->Directive[
+        GrayLevel[0.5, 0.4]],
+      ImageSize->{420, 300},
+      LabelStyle->{
+        Directive[
+         GrayLevel[0], 17]},
+      Method->{
+       "OptimizePlotMarkers" -> True, "OptimizePlotMarkers" -> True, 
+        "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+            Identity[
+             Part[#, 1]], 
+            Identity[
+             Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+            Identity[
+             Part[#, 1]], 
+            Identity[
+             Part[#, 2]]}& )}},
+      PlotRange->{{0.35, 0.5}, {0.24, 0.35}},
+      PlotRangeClipping->True,
+      PlotRangePadding->{{0, 0}, {0, 0}},
+      Ticks->{Automatic, Automatic}], 
+     TemplateBox[{15},
+      "Spacer1"], 
+     TemplateBox[{
+       StyleBox[
+        StyleBox[
+         PaneBox[
+          TagBox[
+           GridBox[{{
+              GraphicsBox[{
+                RasterBox[CompressedData["
+1:eJw1Vgc01m3cNl47pZQikqK0jBYKl4xKJSPypkJGg1JGeUUqCqUhK8JrVGah
+kqIke2Q8w948z8PjWf+s0Fv5fN/x3efc59znPvf53b/fdV2/oeR02cpVkI+P
+r25+88/v/z2vJWy2SAdWgW9hLS+oG4w6SoWGnFiyd0cVuFdUzOVGj6FpxnBs
+Jp8KA5PPy1q2Vy/cO+Oe3mc+e+kWWFy5HLLzYTWcN328ltF7CcZBu6QqrrbA
+MWHdz+iR/3/vjT/VuYqqHS3wrG69NLWvBqqNvCFH2j8oklBVf7inFbfHwgZt
+EmsW7NyAt0Wq/nhiK57I69oU/qgBqdxAaNr9NrbFyB21nWtF6gGiVsaydsF+
+MJidUac/n2nDG680Xd+cWogrisfrnQ1B2hrJS0qVbShLsslvF6pb+DcMp5xD
+AkI2tINcK6qs7VgHE3/q1juO4ZDJnAtnh7VjcOLT07jiugV/HoLM+SfBgt2O
+sTWXJWaX16PM/aij67YIPNAcz35v1gGBQ+tunrhcv+DnE+y/5l4sl9+BZVdb
+x4vq6tEnuyM7LDsSfJ/odTeXdWJdSthZOeVvC/5H4dPc6U66Tye2f9vbdT3w
+G37VrJzM2RiDa8btTNP2Thj+4Jl1d3xbiCsWGvcsZnJ1umCllFa2d0cDZK/9
+0mt+8RSsxjqR5YldcDpisyvxYcNCvHF4ucxopd+fLnj5imb9GmnAbuXB0HGl
+Z3Cw/byhz7EbwWmf5E8bNi7gkAC5xF27jSq6EdXoEVGS2AgbShV5RXIiWgdy
+TTJVevB8RumvNdONC/gk4bGKqo1kWA/erW/1DbRsgtet7NU68skwdUt18WL1
+oOJoGLsvp2kBtxQI5sn5tB/pBdVvrwOEm3Hwac323IYUfJmICtbN6wX9BY+S
+7Ni8gGcq/tGWjEpd2ofJ5tT9fJ+acZxX1A6JNGy/EZIm7NOHoBubT+eLkxZw
+TgO3bO6Ne1sfxKX/ejqgRcJZk1cBZNPnyBT2KyNp9yMys5ck5UpawP85nA6P
+k3Yl9ENO/4P4vkgSrib+q+Qc9gIKEe4Dz373I40aYexZSlrg5SUuuo1Pz6kP
+YPMFt8BUDgnBExHVk9UvUbso7+b2MwN4+8foI1mWDIn/4ysdG/LcRVwjB7An
+WmGc/wAZkYeC3UOEMhBsqfr4acUAyjdNb9nuQ17gMQMDE3SZ+skBHColuTql
+kpGaelVqlXEm9GNT//2lMgiKdXZyZBN5gd9MJGjbb1C3HYQdK7iz/D8y8mbO
+vc8KysJMl1zumbBBDN08LT2hSlngPRs2N9p3RRcNwm2Fltn64xR8Mbez21uW
+jbeK0SXVrEFMZEuFHgumLOghB1LlFiazq4fgb8D6GpxPQWP6kbmGuRxccpFs
+3GI2BMG2ip/veikLOnmFeuF6a/vAIYS7J+2ki1PR/Vv/hb3+a6hmhfRE5A1B
+mt/XY7k2dUE/r3H3sJFLxcAQEmItMo1dqWBZa5p+D8jFEHeOPbWUhvVbNw/5
+RFIXdJUHRHz2VjWiQSCvtNjFf96Ov6kel50PNerB3CUXaBjQtImydqHiUWEJ
+p8T0LRRkWpk/HtFQWsByNzaj4uOYZuKjjHdYdOLM+r4CGpK0bhnv3E0FbWv6
+YQeh9/gvgXu6qouGgOIVCsqKVEiel/tP3bkQrD6/uFd8dNjp5UxJi1Kh/fxR
+Nl/ZB3QoCVOjNtCh89WgSXCMAvs+ATvymiLUuERK+h+hY5VRW/pEJwX3ZH3F
+0gKKUZix5qCTFx0/qtxv0sopKLBmf/Tq+oSXrOwg0zg6Wg/y/03NoaDvscN5
+I+0SRG/TKtH4QkfBt1iNimgKxL5RVy6P/YLgKxXTK+l0RB7dKvbuBgU7hA/W
+0CdK4fXOfPucGAOe5LLBtLMU5K21/9SV+RVnfnRfHFZnwNzatjjSnAJj/VXS
+FbZlsNA5n9Fow4BaOycySJuCzpMUtxzhciBgcrDAn4FFdkHuXkoUePg9KI96
+X45tpbfkE1MZYPesNHYSp0Dw6X65AJcKyAtI2gbXMFDn8FreaoKM+AI+Lxfp
+SkiYxD9x4zKQOWQ4ta+HjK2U4roj5ZX4GarSYCk9jFDXjkbNKjLKCR+lXZ5V
+GK1/I6yjM4yzzEvpSrlk2Eqq+ymsrUaHpP6+tQ7DMHYXvLn0KRmczaMkoeZq
+1FjU+4vcHcZ6Xpwt/y0ybh98rsq7UYPCqOOFvOxhCHiqaYydJ0Pm7OlbbVtr
+8bJt6HsraXg+zypEBy3JyA5e2fGluxbRspe3lPwYxpdrJwZJe8jQTyWrZ9yv
+Q9Cp/1xfyI8gaZZX9HU9GdQv4aGPderhmRyaEm44goCAO5H5i8i40GPS78us
+h+OQdLfX+RHYzcm6p0yR8Gd2brfj028wV0lZYfdoBDpBeUYRfSREryx+dHB/
+A/TPb7XYVzCCVUIm8rdqSNi0y2dYY6oB23I+3lftGsF0aNfk5XwSPlup6cu+
+aIQ8z7hqCR8TreJXGh3iSbC8wozhP9YECU3y3A8VJgoeCqWbB5Ew/DCNO8rf
+jJ/ep/f0HWYiUiohEO4k+OecMqHkN4NZOOpT5cmEZ5SGrbo1CWEu4Ud71Ulo
+n72a9+opE+Yy1eqKeiQc8z5/3TKUhGpdAVZUCRNq8SdFl2wgQSHIJL1qPo73
+Nx8p+9OYWCQ/NvBnMQnMiHUUnd1kvCiXc3ASG0WbnqR3L9GMd8lzv18/JCNK
+KCPeVH0UUUbayiVlzQjM7dm0jkFG0MEdLRo2o7AwdW5NjGqGaUmRTawuBZ7h
+pYtX+Y9C0vxRSIBrM6QbYm+Lz+eBY9Nh07mUUXyzLtI6pdWM3i7v14FsCsyX
+dgQPV48izI7O3CvWjIxRi85xQyr0rF2+NHJGYeK45Nnq7vk+NbNN6NwzKrY+
+/T5TsIwFgbN7Dv/3qgm6IhKa3WNUrO4K2JGozUKpu+uvrsAmiMgwT5mbtkBc
+Qcwj2J6FG54Rr4stmkBRrgqrSGnBrENMptsdFvb4frJ/tq4JiTvSCrRmWsBM
+U6JZZrPA0Xw7YLOvCUJGYWOfXFtxNCxCRaeMhSROptNSxyZcsvJQM6C2ouDS
+3Lm1HSyYZyTTG+b/bTtj7V5p0Aa5Yx7ZIgQL/E6xZ8OSmgDPPZkHc9twU7uX
+wxNio0D+IdPocxOybq1lNKxux7DCEfU2eTbOtge7zXU1YVmE8DrLe+04IvjJ
+s2QHG6sir3OKZ5sQkMyxb/3RjrfMTQUvDrFRf8TT49qqZjByKQknXDqwqinu
+R/gZNvxFzn/XnMfZ7MvHjl5yBwLfieh4/8PGtnJ7L65NMwob/13hhE7Q4675
+2z1moz/AZjLTpxlre+9YDb/qxKFARsm+dDYitY5cc5nn9x7H7bGbXBfyna35
+NpWwYTRuOKP4thnf/7No4IV2YYVphaFUCxtTr3Sud5OacUJCS8x7qgv+atvv
+TrPYyDin8St2Xlflcgr7p526MSidWtPHz8HWJ9LYJELC5s2Cwf6kbhyYXSJe
+vYqDu7zFfKEyJETpjJbO6fXgdV/gkdfqHPQdFi+jq5Dw+2Dzr+CcHkhXch9F
+7+dAK0soyHDX/Pzw93sdUdle+GWdIvuf5iBCmN8oxZgE0rmEaw9CetH/6Ju0
+sw8Ho86/BP8cI0HH9/Y7qclemPjsOX4onAPDsunKk84kpIac+x59pg85J7Li
+NNM4SFgzcbfIiwTxWLNtss19WIpV3auKOJj05+1fOZ+/3i93uCXp9sNXOVSB
+j8SBWeeoyNUnJPQWyGYoZfejV+yHw8gwB+m7GbWUFBLWD82NUSQGYES4pDX9
+5mAuauCexnzd6Bj1kooxHEBWC5X+fjkXf491H3o0P888GGOo2foNYEmx4cak
+LVy8OdouwWkiYd/s32ay+QO4mvzmwh1DLsRfURpM5/N8iq/BvXt4AN131r5y
+P8GFs1jTwwwuCdmiuJ+kMIh9bo95Vle4+Hy27qjQbxIcpN5mOlgPIsP8j8ae
+UC5WVFYucZ6vk9KrVGqUwgchueuSt9K/XHgofSV9XU1GrWIcg1Y2CG+5nvei
+77moCfz0ZM0WMgI2SvyVPjOIzrlDM8Q3Ltb2FFoFzNdnTfXAdefVhwBG0Z72
+IS78dN5Kd5mSwdg9ZrD57BBe1qve+DLLBTn2dYvWCTLi9F0cOIlDEM9/WvpS
+ioctk5kxMfN9wWx/+41c6hCuxAgLPNzIwx3LF8cnfMkQOHoo8Yo4DW3Xrxr7
+6PPQm5u80jKUjEKbkuLt+2jQdaSHnLThYfeihI7cWDLcT2t0TvrSkGZyrM7w
+Ig+PL8TGL0onQ9H1+XRhLg2iW8olNgfzwKx+Yuf2noyWizIyfgwaPKQ0jy59
+xoOB8sPVtZVkhPnc27lXno6WqeSImXwe4m+H9ai0kKEX8MvqtxUde7sXU/tr
+eBjvC04KppExHnzZs/QeHSlfb6yo6ePhsO5N+8FxMtLDhx7f/kqHcDrHNneK
+hxfx1xUhQMHJKJtco2k6LoaffBaziMDvH1cHEpdSsCShtkFIjQHKlfqegPUE
+2rJ/MmXeUlCWOey27AQD0T/VAvI2EsizvzkWYUWFd+FfYop3GLC9E7V6aAuB
+sGV//RSfoEKlcl3GljwGZBfPFC/XIOBUHSZwN6oF7WQDE+0uBnqenrI7sJOA
+7nVJibkdrbjfb08zFhrGv0pls37aBGTUIqX9Wlqhyw24bakxDMcclfhXugS+
+D8rIT/i0gffzmaL9yfl+v+u+dr8BgbqYBOVLK9qRIlpU4hYyDMYXXvtSEwJp
+pmu3jbxvh5VM+0nfN8PIPHjM19iUgP/vF7vOHO/AX8pTs8E9w3CjfJDxNSNg
+82aTfvePDhRqSsdFiIxg6yn5wixLAuquufttnnbiAjR3J20fAcG4ZdNjQ0BI
+dod5s1YX5MzMW7JOj+DNZcbkYjsCfQ0fbE07utBgd8mrMGwEPrOm0fvsCXy4
+petY8U83As+HS1W8G8Hu4NwdPk4EInaWndeT7YHGtazc5r4RzCySpqafJeDG
+NPH8UNSDoeCaIz1iTHyK9fXqdCNgnFjvp2nXi+gnDBZzJxM31vYsXXSZwBoL
+86Ccn704kCx4b8qBCYNsgzf63gRmBVvuqyT0YfaV0kaBcCYEdr608PQlQPnw
+d1Ty3n7kFKNqcSETlSVi35/7E8h2702Q7enH6drTzqsHmQg94PG47SaB8iWa
+FFP9+XrR5s+vumgUpmSKmtgdArkXvNtCHg2gjBafvFNrFBIntZr2hhFIrHjf
+VdE3AJ+xD3r7nEbRRE+45PGAwD2FmT4+9UFsmGvtNns4iggPPsnUCAJXfffQ
+9G4OomPRpJ/dx1FYzbi8okbP64ccMHK9eRD35ZatOkcbxfKgusPC8QSObill
+f1Acgq6qRqH3YhbaJdTY2kkE9t7l/z55eQi8XUetb+mwEB8Ted89lYBqv9Gk
+5tchpBhdHH/gwsJJxelN/74ksEInZMZDioZjlvcj4h+zsCbrZB0pi4BAVO2v
+HEcahBwy1dKLWRjY/vW8YC4BgiPOP5pPw4eL1Q1vGSw8/6wsuvstgZ79ZkIb
++Om4cJ3uVirFhuv+exnnCwnUpjwWc7akY3WYgFjDXjY2krj7E4oJvP9JlkxJ
+paMxZm1Gx1k2WCeshhu/EEixXr6sd4yOwOf6JownbLyiFd7lqyDwMPe4jJwh
+A5pvTtHGPrNx+dJqlR01BK6LxsvZRjJA+3L99p8RNjSnb1a6fiNwzql7TfQQ
+AzENcYoS0hxM3KI7xzUTOPZZYT15+zAOdBWWrNTnoFDcVPAblYCBjOPGxcHD
+mB1pOal8gYN/ol+n/W4nsPVK2pbD1GHkTI3PakRzsHfNMkONHgJy9XT1sPUj
+sBdcGqdXysHvjGuDTgMERJQ37qzyHoHUUvXdh1gclGp234qhE5i4cUFboHIE
+5WvMWo6v4CLoE9bWMgkMtOfoYjkTPlvdvZwNuDA2eVH6k0OgQZNnEODCxIY9
+96SuuHMh0izqsG2MQFG4hklRARMdBzJyA2K5qPv70h+HKQL/A6Xukaw=
+                 "], {{
+                   Rational[-15, 2], -130}, {
+                   Rational[15, 2], 130}}], {Antialiasing -> False, 
+                 AbsoluteThickness[0.1], 
+                 Directive[
+                  Opacity[0.3], 
+                  GrayLevel[0]], 
+                 LineBox[
+                  NCache[{{
+                    Rational[15, 2], -130}, {
+                    Rational[-15, 2], -130}, {
+                    Rational[-15, 2], 130}, {
+                    Rational[15, 2], 130}, {
+                    Rational[15, 2], -130}}, {{
+                    7.5, -130}, {-7.5, -130}, {-7.5, 130}, {7.5, 130}, {
+                    7.5, -130}}]]}, {
+                 CapForm[None], {}}, 
+                StyleBox[{Antialiasing -> False, 
+                  StyleBox[
+                   LineBox[{{7.5, -130.}, {7.5, 130.}}], {
+                    Directive[
+                    AbsoluteThickness[0.2], 
+                    Opacity[0.3], 
+                    GrayLevel[0]]}, StripOnInput -> False], 
+                  StyleBox[
+                   StyleBox[{{
+                    StyleBox[
+                    LineBox[{{{7.5, -108.33333333333333`}, 
+                    Offset[{4., 0}, {7.5, -108.33333333333333`}]}, {{
+                    7.5, -65.}, 
+                    Offset[{4., 0}, {7.5, -65.}]}, {{
+                    7.5, -21.666666666666664`}, 
+                    Offset[{4., 0}, {7.5, -21.666666666666664`}]}, {{7.5, 
+                    21.666666666666664`}, 
+                    Offset[{4., 0}, {7.5, 21.666666666666664`}]}, {{7.5, 65.}, 
+                    Offset[{4., 0}, {7.5, 65.}]}, {{7.5, 108.33333333333333`}, 
+                    Offset[{4., 0}, {7.5, 108.33333333333333`}]}}], {
+                    Directive[
+                    AbsoluteThickness[0.2], 
+                    GrayLevel[0.4]]}, StripOnInput -> False], 
+                    StyleBox[
+                    LineBox[{{{7.5, -130.}, 
+                    Offset[{2.5, 0.}, {7.5, -130.}]}, {{
+                    7.5, -119.16666666666666`}, 
+                    Offset[{2.5, 0.}, {7.5, -119.16666666666666`}]}, {{
+                    7.5, -97.5}, 
+                    Offset[{2.5, 0.}, {7.5, -97.5}]}, {{
+                    7.5, -86.66666666666666}, 
+                    Offset[{2.5, 0.}, {7.5, -86.66666666666666}]}, {{
+                    7.5, -75.83333333333333}, 
+                    Offset[{2.5, 0.}, {7.5, -75.83333333333333}]}, {{
+                    7.5, -54.166666666666664`}, 
+                    Offset[{2.5, 0.}, {7.5, -54.166666666666664`}]}, {{
+                    7.5, -43.33333333333333}, 
+                    Offset[{2.5, 0.}, {7.5, -43.33333333333333}]}, {{
+                    7.5, -32.5}, 
+                    Offset[{2.5, 0.}, {7.5, -32.5}]}, {{
+                    7.5, -10.833333333333332`}, 
+                    Offset[{2.5, 0.}, {7.5, -10.833333333333332`}]}, {{7.5, 
+                    0.}, 
+                    Offset[{2.5, 0.}, {7.5, 0.}]}, {{7.5, 
+                    10.833333333333332`}, 
+                    Offset[{2.5, 0.}, {7.5, 10.833333333333332`}]}, {{7.5, 
+                    32.5}, 
+                    Offset[{2.5, 0.}, {7.5, 32.5}]}, {{7.5, 
+                    43.33333333333333}, 
+                    Offset[{2.5, 0.}, {7.5, 43.33333333333333}]}, {{7.5, 
+                    54.166666666666664`}, 
+                    Offset[{2.5, 0.}, {7.5, 54.166666666666664`}]}, {{7.5, 
+                    75.83333333333333}, 
+                    Offset[{2.5, 0.}, {7.5, 75.83333333333333}]}, {{7.5, 
+                    86.66666666666666}, 
+                    Offset[{2.5, 0.}, {7.5, 86.66666666666666}]}, {{7.5, 
+                    97.5}, 
+                    Offset[{2.5, 0.}, {7.5, 97.5}]}, {{7.5, 
+                    119.16666666666666`}, 
+                    Offset[{2.5, 0.}, {7.5, 119.16666666666666`}]}, {{7.5, 
+                    130.}, 
+                    Offset[{2.5, 0.}, {7.5, 130.}]}}], {
+                    Directive[
+                    AbsoluteThickness[0.2], 
+                    GrayLevel[0.4], 
+                    Opacity[0.3]]}, StripOnInput -> False]}, 
+                    StyleBox[
+                    StyleBox[{{
+                    StyleBox[{
+                    InsetBox[
+                    FormBox["4", TraditionalForm], 
+                    Offset[{7., 0.}, {7.5, -108.33333333333333`}], 
+                    ImageScaled[{0, 0.5}], Automatic, {1, 0}], 
+                    InsetBox[
+                    FormBox["6", TraditionalForm], 
+                    Offset[{7., 0.}, {7.5, -65.}], 
+                    ImageScaled[{0, 0.5}], Automatic, {1, 0}], 
+                    InsetBox[
+                    FormBox["8", TraditionalForm], 
+                    Offset[{7., 0.}, {7.5, -21.666666666666664`}], 
+                    ImageScaled[{0, 0.5}], Automatic, {1, 0}], 
+                    InsetBox[
+                    FormBox["10", TraditionalForm], 
+                    Offset[{7., 0.}, {7.5, 21.666666666666664`}], 
+                    ImageScaled[{0, 0.5}], Automatic, {1, 0}], 
+                    InsetBox[
+                    FormBox["12", TraditionalForm], 
+                    Offset[{7., 0.}, {7.5, 65.}], 
+                    ImageScaled[{0, 0.5}], Automatic, {1, 0}], 
+                    InsetBox[
+                    FormBox["14", TraditionalForm], 
+                    Offset[{7., 0.}, {7.5, 108.33333333333333`}], 
+                    ImageScaled[{0, 0.5}], Automatic, {1, 0}]}, {
+                    Directive[
+                    AbsoluteThickness[0.2], 
+                    GrayLevel[0.4]], {
+                    Directive[
+                    Opacity[1], 
+                    Directive[
+                    GrayLevel[0], 17]], 
+                    Directive[
+                    Opacity[1], 
+                    Directive[
+                    GrayLevel[0], 17]]}}, StripOnInput -> False], 
+                    
+                    StyleBox[{{}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, \
+{}, {}, {}, {}, {}, {}, {}}, {
+                    Directive[
+                    AbsoluteThickness[0.2], 
+                    GrayLevel[0.4], 
+                    Opacity[0.3]], {
+                    Directive[
+                    Opacity[1], 
+                    Directive[
+                    GrayLevel[0], 17]], 
+                    Directive[
+                    Opacity[1], 
+                    Directive[
+                    GrayLevel[0], 17]]}}, StripOnInput -> False]}, {}}, {{
+                    Directive[
+                    Opacity[1], 
+                    Directive[
+                    GrayLevel[0], 17]], 
+                    Directive[
+                    Opacity[1], 
+                    Directive[
+                    GrayLevel[0], 17]]}}, StripOnInput -> False], {
+                    "GraphicsLabel"}, StripOnInput -> False]}, {
+                    "GraphicsTicks"}, StripOnInput -> False], {{
+                    Directive[
+                    AbsoluteThickness[0.2], 
+                    GrayLevel[0.4]], 
+                    Directive[
+                    AbsoluteThickness[0.2], 
+                    GrayLevel[0.4], 
+                    Opacity[0.3]]}}, StripOnInput -> False]}, {
+                 "GraphicsAxes"}, StripOnInput -> False]}, PlotRangePadding -> 
+               Scaled[0.02], PlotRange -> All, Frame -> True, 
+               FrameTicks -> {{False, False}, {True, False}}, FrameStyle -> 
+               Opacity[0], FrameTicksStyle -> Opacity[0], 
+               ImageSize -> {Automatic, 260}, BaseStyle -> {}], 
+              StyleBox[
+               TagBox[
+                FormBox[
+                 StyleBox[
+                 "\"\\!\\(\\*SubscriptBox[StyleBox[RowBox[{\\\"\[Beta]\\\", \
+StyleBox[\\\"t\\\",FontSlant->\\\"Italic\\\"]}]], \\\"fit\\\"]\\)\"", 20, 
+                  GrayLevel[0], StripOnInput -> False], TraditionalForm], 
+                TraditionalForm, Editable -> True], {
+                Directive[
+                 GrayLevel[0], 17], FontFamily -> "Arial"}, Background -> 
+               Automatic, StripOnInput -> False]}}, 
+            GridBoxAlignment -> {"Columns" -> {{Center}}}, AutoDelete -> 
+            False, GridBoxItemSize -> {
+             "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+            GridBoxSpacings -> {
+             "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], "Grid"], 
+          Alignment -> Left, AppearanceElements -> None, 
+          ImageMargins -> {{5, 5}, {5, 5}}, ImageSizeAction -> "ResizeToFit"],
+          LineIndent -> 0, StripOnInput -> False], {
+         Directive[
+          GrayLevel[0], 17], FontFamily -> "Arial"}, Background -> Automatic, 
+        StripOnInput -> False]},
+      "BarLegend",
+      DisplayFunction->(#& ),
+      InterpretationFunction:>(RowBox[{"BarLegend", "[", 
+         RowBox[{
+           RowBox[{"{", 
+             RowBox[{
+               RowBox[{"{", 
+                 RowBox[{
+                   
+                   TemplateBox[<|"color" -> RGBColor[0.16791, 0., 0.301671]|>,
+                     "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.1771036, 0.0040508133333333335`, 0.3216894666666667]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.1862972, 0.008101626666666667, 0.3417079333333334]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> RGBColor[0.1954908, 0.01215244, 0.3617264]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.2046844, 0.016203253333333334`, 0.3817448666666667]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.21387799999999998`, 0.020254066666666667`, 
+                    0.40176333333333336`]|>, "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.22307159999999998`, 0.02430488, 0.42178180000000004`]|>,
+                     "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.2322652, 0.028355693333333334`, 0.4418002666666667]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.24145879999999997`, 0.03240650666666667, 
+                    0.46181873333333334`]|>, "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> RGBColor[0.2506524, 0.03645732, 0.4818372]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.25984599999999997`, 0.040508133333333335`, 
+                    0.5018556666666667]|>, "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.2690396, 0.04455894666666667, 0.5218741333333333]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.27823319999999996`, 0.04860976, 0.5418926000000001]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.2874268, 0.052660573333333335`, 0.5619110666666667]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.2966204, 0.05671138666666667, 0.5819295333333334]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> RGBColor[0.305814, 0.0607622, 0.601948]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.3011218, 0.07855472, 0.6173708666666667]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.29642959999999996`, 0.09634724, 0.6327937333333333]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> RGBColor[0.2917374, 0.11413976, 0.6482166]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.2870452, 0.13193228, 0.6636394666666667]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.28235299999999997`, 0.1497248, 0.6790623333333333]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.2776608, 0.16751732000000003`, 0.6944852]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.2729686, 0.18530984, 0.7099080666666667]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.26827639999999997`, 0.20310235999999998`, 
+                    0.7253309333333333]|>, "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.2635842, 0.22089488000000002`, 0.7407538]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.258892, 0.2386874, 0.7561766666666667]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.2541998, 0.25647992, 0.7715995333333333]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> RGBColor[0.2495076, 0.27427244, 0.7870224]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.2448154, 0.29206496000000004`, 0.8024452666666667]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.24012319999999998`, 0.30985748, 0.8178681333333333]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> RGBColor[0.235431, 0.32765, 0.833291]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.23855726666666666`, 0.3499312, 0.8426104]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.24168353333333334`, 0.3722124, 0.8519298]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> RGBColor[0.2448098, 0.3944936, 0.8612492]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.24793606666666668`, 0.4167748, 0.8705686]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.25106233333333333`, 0.439056, 0.879888]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> RGBColor[0.2541886, 0.4613372, 0.8892074]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.25731486666666664`, 0.4836184, 0.8985268]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.26044113333333335`, 0.5058996, 0.9078462]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> RGBColor[0.2635674, 0.5281808, 0.9171656]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.26669366666666666`, 0.550462, 0.926485]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.2698199333333333, 0.5727432, 0.9358044]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> RGBColor[0.2729462, 0.5950244, 0.9451238]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.2760724666666667, 0.6173056, 0.9544432]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[0.27919873333333334`, 0.6395868, 0.9637626]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> RGBColor[0.282325, 0.661868, 0.973082]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.31497406666666666`, 0.6793848, 0.9747900666666667]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.34762313333333333`, 0.6969016, 0.9764981333333334]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> RGBColor[0.3802722, 0.7144184, 0.9782062]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.4129212666666666, 0.7319352, 0.9799142666666667]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.4455703333333333, 0.749452, 0.9816223333333334]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> RGBColor[0.4782194, 0.7669688, 0.9833304]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.5108684666666666, 0.7844856, 0.9850384666666667]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.5435175333333333, 0.8020024, 0.9867465333333333]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> RGBColor[0.5761666, 0.8195192, 0.9884546]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.6088156666666666, 0.837036, 0.9901626666666666]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.6414647333333333, 0.8545528, 0.9918707333333333]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   TemplateBox[<|
+                    "color" -> RGBColor[0.6741138, 0.8720696, 0.9935788]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.7067628666666667, 0.8895864, 0.9952868666666667]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> 
+                    RGBColor[
+                    0.7394119333333333, 0.9071032, 0.9969949333333333]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   
+                   TemplateBox[<|
+                    "color" -> RGBColor[0.772061, 0.92462, 0.998703]|>, 
+                    "RGBColorSwatchTemplate"]}], "}"}], ",", 
+               RowBox[{"{", 
+                 RowBox[{"3", ",", "15"}], "}"}]}], "}"}], ",", 
+           RowBox[{"LegendLabel", "\[Rule]", 
+             RowBox[{"Placed", "[", 
+               RowBox[{
+                 StyleBox[
+                 "\"\\!\\(\\*SubscriptBox[StyleBox[RowBox[{\\\"\[Beta]\\\", \
+StyleBox[\\\"t\\\",FontSlant->\\\"Italic\\\"]}]], \\\"fit\\\"]\\)\"", 20, 
+                  GrayLevel[0], StripOnInput -> False], ",", "Right"}], 
+               "]"}]}], ",", 
+           RowBox[{"LegendMarkerSize", "\[Rule]", "260"}], ",", 
+           RowBox[{"LabelStyle", "\[Rule]", 
+             RowBox[{"Directive", "[", 
+               RowBox[{
+                 
+                 TemplateBox[<|"color" -> GrayLevel[0]|>, 
+                  "GrayLevelColorSwatchTemplate"], ",", "17"}], "]"}]}]}], 
+         "]"}]& )]}
+   },
+   AutoDelete->False,
+   GridBoxAlignment->{"Columns" -> {Bottom, Bottom}, "Rows" -> {Top, Top}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Output",
+ CellChangeTimes->{
+  3.9755749542401943`*^9, {3.9755750247157345`*^9, 3.975575051248583*^9}, {
+   3.975575114387336*^9, 3.9755751709967012`*^9}, {3.975577080180072*^9, 
+   3.9755770911635695`*^9}, {3.9755779649244366`*^9, 3.975577976203209*^9}, {
+   3.9755780119647408`*^9, 3.975578138504842*^9}, {3.975578187638441*^9, 
+   3.97557821263262*^9}, {3.975578286505768*^9, 3.9755783081533422`*^9}, {
+   3.9755783542596526`*^9, 3.975578400610325*^9}, {3.975578491741534*^9, 
+   3.975578516789705*^9}, {3.9755785701137*^9, 3.9755785890145655`*^9}, {
+   3.975578619151209*^9, 3.975578716514001*^9}, 3.9755791650096755`*^9, 
+   3.9755792596598206`*^9, {3.9755793568317823`*^9, 3.975579480221252*^9}, {
+   3.9755795279549837`*^9, 3.975579556429675*^9}, {3.975579587823366*^9, 
+   3.975579676994298*^9}, 3.975579797894492*^9, 3.975579905270858*^9, {
+   3.9755800214304423`*^9, 3.9755800935346713`*^9}, {3.9755801528865643`*^9, 
+   3.9755801728326664`*^9}, 3.9755802905577354`*^9, 3.975582083130138*^9, 
+   3.975582113204377*^9},
+ CellLabel->"Out[14]=",ExpressionUUID->"18694277-fc47-4155-bbb7-9e0ca1588782"],
+
+Cell[BoxData["\<\"D:\\\\Data\\\\Documents\\\\Research\\\\Science\
+Research9(dSSpectral Stability of Braneworlds)\\\\\
+Chapter 2\[LongDash]\[LongDash]Effective potential-Spectrum-Time domain\
+evolution\\\\Time-domain evolution\\\\p \
+n=0\\\\fit-timedomain-frequencydomain.eps\"\>"], "Output",
+ CellChangeTimes->{
+  3.9755749542401943`*^9, {3.9755750247157345`*^9, 3.975575051248583*^9}, {
+   3.975575114387336*^9, 3.9755751709967012`*^9}, {3.975577080180072*^9, 
+   3.9755770911635695`*^9}, {3.9755779649244366`*^9, 3.975577976203209*^9}, {
+   3.9755780119647408`*^9, 3.975578138504842*^9}, {3.975578187638441*^9, 
+   3.97557821263262*^9}, {3.975578286505768*^9, 3.9755783081533422`*^9}, {
+   3.9755783542596526`*^9, 3.975578400610325*^9}, {3.975578491741534*^9, 
+   3.975578516789705*^9}, {3.9755785701137*^9, 3.9755785890145655`*^9}, {
+   3.975578619151209*^9, 3.975578716514001*^9}, 3.9755791650096755`*^9, 
+   3.9755792596598206`*^9, {3.9755793568317823`*^9, 3.975579480221252*^9}, {
+   3.9755795279549837`*^9, 3.975579556429675*^9}, {3.975579587823366*^9, 
+   3.975579676994298*^9}, 3.975579797894492*^9, 3.975579905270858*^9, {
+   3.9755800214304423`*^9, 3.9755800935346713`*^9}, {3.9755801528865643`*^9, 
+   3.9755801728326664`*^9}, 3.9755802905577354`*^9, 3.975582083130138*^9, 
+   3.9755821133803005`*^9},
+ CellLabel->"Out[15]=",ExpressionUUID->"32de8e53-b6ff-4c1e-9b66-024a2eb4ad3d"]
+}, Open  ]]
+},
+WindowSize->{741.4285714285713, 534.8571428571428},
+WindowMargins->{{Automatic, 97.71428571428578}, {
+  Automatic, 33.857142857142854`}},
+TaggingRules-><|"TryRealOnly" -> False|>,
+FrontEndVersion->"13.0 for Microsoft Windows (64-bit) (2022year2month4\
+day)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"9b7c8edc-c23e-4be9-b307-3eb0695646a3"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 130, 2, 43, "Input",ExpressionUUID->"c1978f2e-631c-45b9-b227-8c1d3bb6805c"],
+Cell[691, 24, 1113, 31, 99, "Input",ExpressionUUID->"6d04866e-075b-4292-bb74-c9349346abd6"],
+Cell[CellGroupData[{
+Cell[1829, 59, 9079, 224, 936, "Input",ExpressionUUID->"ea0f0f2d-ffda-4524-8899-68f6e251940b"],
+Cell[10911, 285, 51964, 1043, 317, "Output",ExpressionUUID->"32625e83-f1cf-4e33-be55-c54bef736218"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[62912, 1333, 2505, 56, 189, "Input",ExpressionUUID->"1515b9f6-28e0-45c8-a260-5263dc39a2f2"],
+Cell[65420, 1391, 86143, 1725, 319, "Output",ExpressionUUID->"18694277-fc47-4155-bbb7-9e0ca1588782"],
+Cell[151566, 3118, 1442, 20, 101, "Output",ExpressionUUID->"32de8e53-b6ff-4c1e-9b66-024a2eb4ad3d"]
+}, Open  ]]
+}
+]
+*)
+

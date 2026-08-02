@@ -1,0 +1,29 @@
+Notebook[{
+ Cell["Major Comment 3: full-potential QNM calculation", "Title"],
+ Cell["This self-contained notebook calculates the full original and dual QNM frequencies at (n, epsilon, beta a) = (1/3, 0.1, 5). It directly integrates psi and psi' from the outgoing boundary to the origin with fixed-step fourth-order Runge--Kutta shooting. No Riccati or logarithmic-derivative equation is used. Evaluate the notebook from top to bottom (Evaluation > Evaluate Notebook).", "Text"],
+
+ Cell["1. Parameters and full partner potentials", "Section"],
+ Cell[BoxData[
+"ClearAll[\"Global`*\"];\nbeta = 1.0; n = 1.0/3.0; epsilon = 0.1; a = 5.0; zMax = 20.0; step = 0.002;"], "Input"],
+ Cell[BoxData[
+"w0[z_?NumericQ] := 1.5 n beta Tanh[beta z];\nw0Prime[z_?NumericQ] := 1.5 n beta^2 Sech[beta z]^2;\ndeltaW[z_?NumericQ] := 0.5 epsilon beta (Tanh[beta (z + a)]^2 - Tanh[beta (z - a)]^2);\ndeltaWPrime[z_?NumericQ] := epsilon beta^2 (Tanh[beta (z + a)] Sech[beta (z + a)]^2 - Tanh[beta (z - a)] Sech[beta (z - a)]^2);\nVFull[z_?NumericQ, sigma_?NumericQ] := (w0[z] + deltaW[z])^2 + sigma (w0Prime[z] + deltaWPrime[z]) - 9 n^2 beta^2/4;"], "Input"],
+ Cell["Here sigma = -1 gives the full original potential V_-^full = W^2 - W', and sigma = +1 gives the full dual potential V_+^full = W^2 + W'. The constant asymptotic value 9 n^2 beta^2/4 is subtracted in the reduced wave equation.", "Text"],
+
+ Cell["2. Direct outgoing-wave shooting", "Section"],
+ Cell[BoxData[
+"shoot[omega_?NumericQ, sigma_?NumericQ, parity_String, requestedZMax_: zMax, requestedStep_: step] := Module[{numberOfSteps, dz, z, psi, dPsi, omegaSquared, acceleration, k1Psi, k1DPsi, k2Psi, k2DPsi, k3Psi, k3DPsi, k4Psi, k4DPsi, psi2, dPsi2, psi3, dPsi3, psi4, dPsi4}, numberOfSteps = Ceiling[requestedZMax/requestedStep]; dz = -requestedZMax/numberOfSteps; z = requestedZMax; psi = 1.0 + 0.0 I; dPsi = I omega; omegaSquared = omega^2; acceleration[x_?NumericQ, y_?NumericQ] := (VFull[x, sigma] - omegaSquared) y; Do[k1Psi = dPsi; k1DPsi = acceleration[z, psi]; psi2 = psi + (dz/2.0) k1Psi; dPsi2 = dPsi + (dz/2.0) k1DPsi; k2Psi = dPsi2; k2DPsi = acceleration[z + dz/2.0, psi2]; psi3 = psi + (dz/2.0) k2Psi; dPsi3 = dPsi + (dz/2.0) k2DPsi; k3Psi = dPsi3; k3DPsi = acceleration[z + dz/2.0, psi3]; psi4 = psi + dz k3Psi; dPsi4 = dPsi + dz k3DPsi; k4Psi = dPsi4; k4DPsi = acceleration[z + dz, psi4]; psi = psi + (dz/6.0) (k1Psi + 2.0 k2Psi + 2.0 k3Psi + k4Psi); dPsi = dPsi + (dz/6.0) (k1DPsi + 2.0 k2DPsi + 2.0 k3DPsi + k4DPsi); z = z + dz, {numberOfSteps}]; If[parity === \"Odd\", psi, dPsi]];"], "Input"],
+ Cell["The outgoing data are normalized as psi(zMax) = 1 and psi'(zMax) = i omega. Linearity makes this equivalent to the usual outgoing exponential up to a nonzero constant. The odd original mode obeys psi(0) = 0; the even dual mode obeys psi'(0) = 0.", "Text"],
+
+ Cell["3. Complex root search and result", "Section"],
+ Cell[BoxData[
+"complexSecant[residual_, firstGuess_, secondGuess_, tolerance_: 1.0*^-12, maxIterations_: 60] := Module[{x0 = N[firstGuess], x1 = N[secondGuess], f0, f1, x2, f2, iteration}, f0 = residual[x0]; f1 = residual[x1]; For[iteration = 1, iteration <= maxIterations, iteration++, If[Abs[f1 - f0] < 1.0*^-30, Print[\"Degenerate secant denominator.\"]; Return[$Failed]]; x2 = x1 - f1 (x1 - x0)/(f1 - f0); f2 = residual[x2]; If[Abs[f2] < tolerance || Abs[x2 - x1] < 1.0*^-13, Return[x2]]; x0 = x1; f0 = f1; x1 = x2; f1 = f2]; Print[\"Complex secant iteration did not converge.\"]; $Failed];\nsolveFull[sigma_?NumericQ, parity_String] := complexSecant[Function[om, shoot[om, sigma, parity]], 0.32 - 0.14 I, 0.33 - 0.16 I];"], "Input"],
+ Cell[BoxData[
+"omegaMinusFull = solveFull[-1.0, \"Odd\"];\nomegaPlusFull = solveFull[1.0, \"Even\"];\ncommonMode = (omegaMinusFull + omegaPlusFull)/2.0;\nPrint[\"omega_(1,-)^full/beta = \", NumberForm[omegaMinusFull/beta, {12, 10}]];\nPrint[\"omega_(1,+)^full/beta = \", NumberForm[omegaPlusFull/beta, {12, 10}]];\nPrint[\"absolute partner difference = \", ScientificForm[Abs[omegaMinusFull - omegaPlusFull], 6]];\nPrint[\"manuscript value (six decimals) = \", NumberForm[Re[commonMode/beta], {7, 6}], If[Im[commonMode/beta] < 0, \" - \", \" + \"], NumberForm[Abs[Im[commonMode/beta]], {7, 6}], \" i\"];\n{omegaMinusFull/beta, omegaPlusFull/beta, Abs[omegaMinusFull - omegaPlusFull]}"], "Input"],
+ Cell["Expected numerical output: omega_(1,-)^full/beta = 0.3262323943 - 0.1497410349 i and omega_(1,+)^full/beta = 0.3262323943 - 0.1497410349 i, giving the manuscript value 0.326232 - 0.149741 i.", "Text"]
+},
+ WindowSize->{1180, 820},
+ WindowMargins->{{Automatic, 20}, {Automatic, 20}},
+ Magnification:>1.0,
+ FrontEndVersion->"13.3 for Microsoft Windows (64-bit)",
+ StyleDefinitions->"Default.nb"
+]

@@ -1,0 +1,128 @@
+Notebook[{
+ Cell["QNM relative-error plots", "Title"],
+ Cell["This notebook evaluates delta omega_N(chi) = |omega_N(chi + Delta chi) - omega_N(chi)|/|omega_N(chi)| from the supplied data and exports three EPS figures.  The horizontal coordinate is the lower member chi of each adjacent pair.  Evaluate the notebook from top to bottom (Evaluation > Evaluate Notebook).", "Text"],
+
+ Cell["1. Input data", "Section"],
+ Cell[BoxData[
+"ClearAll[\"Global`*\"];
+$HistoryLength = 0;
+
+spectralRaw = {
+  {380, {0.327204 - 0.151288 I, 0.527464 - 0.261450 I, 0.864198 - 0.298374 I}},
+  {400, {0.327001 - 0.151622 I, 0.527257 - 0.262363 I, 0.864283 - 0.299998 I}},
+  {420, {0.326880 - 0.151896 I, 0.527190 - 0.263067 I, 0.864530 - 0.301222 I}},
+  {440, {0.326813 - 0.152113 I, 0.527204 - 0.263600 I, 0.864849 - 0.302122 I}},
+  {460, {0.326778 - 0.152281 I, 0.527260 - 0.263999 I, 0.865180 - 0.302768 I}},
+  {480, {0.326764 - 0.152410 I, 0.527332 - 0.264292 I, 0.865491 - 0.303222 I}},
+  {500, {0.326761 - 0.152508 I, 0.527408 - 0.264505 I, 0.865766 - 0.303535 I}}
+};
+
+precisionRaw = {
+  {{4, 0.325870118765954 - 0.153378278015258 I}, {5, 0.326435687857173 - 0.153287664316951 I}, {6, 0.326401911021373 - 0.153330029613049 I}, {7, 0.326392979121767 - 0.153337641285356 I}, {8, 0.326393857006954 - 0.153337222948264 I}, {9, 0.326393793924803 - 0.153337265782072 I}, {10, 0.326393785770419 - 0.153337270490545 I}, {11, 0.326393785653162 - 0.153337270348046 I}, {12, 0.326393785433476 - 0.153337269971010 I}},
+  {{4, 0.4368870284240 - 0.2979540550071 I}, {5, 0.4374744193997 - 0.2956519142474 I}, {6, 0.4376944101671 - 0.2958891919684 I}, {7, 0.4377278749235 - 0.2959418150644 I}, {8, 0.4377268093002 - 0.2959376404818 I}, {9, 0.4377269001175 - 0.2959379648094 I}, {10, 0.437726948619956 - 0.295938030184546 I}, {11, 0.437726947665225 - 0.295938026024653 I}, {12, 0.437726947152414 - 0.295938026134886 I}},
+  {{4, 0.2262021730327 - 0.3265781686772 I}, {5, 0.2281272419829 - 0.3315680936779 I}, {6, 0.2274337683685 - 0.3310309232058 I}, {7, 0.2273088429212 - 0.3309110309120 I}, {8, 0.2273161805491 - 0.3309206278814 I}, {9, 0.2273156059069 - 0.3309199152598 I}, {10, 0.2273154395594 - 0.3309197676605 I}, {11, 0.2273154482684 - 0.3309197798330 I}, {12, 0.2273154465988 - 0.3309197777782 I}}
+};
+
+zmaxRaw = {
+  {{5.0, 0.3126690456106164 - 0.156164533777459 I}, {5.5, 0.3129142274257177 - 0.1427981587963526 I}, {6.0, 0.3144259555431113 - 0.146584532340556 I}, {6.5, 0.3190743941478609 - 0.1518220099504284 I}, {7.0, 0.3232399943018136 - 0.1536539893984197 I}, {7.5, 0.3254667454459316 - 0.1536789715615716 I}, {8.0, 0.3263937854334764 - 0.1533372699710096 I}, {8.5, 0.3267209801154717 - 0.1530645648334369 I}},
+  {{4.5, 0.4131061082803583 - 0.3041286720412377 I}, {5.0, 0.4286012388793571 - 0.3051660415900973 I}, {5.5, 0.435559524805142 - 0.3010579362386934 I}, {6.0, 0.4375477405236773 - 0.2977639137595177 I}, {6.5, 0.4377269471786579 - 0.2959380259170674 I}, {7.0, 0.4374376034295628 - 0.2950987231436628 I}, {7.5, 0.4371383532136019 - 0.2947837106655459 I}},
+  {{5.0, 0.2187083178166777 - 0.3280235824183082 I}, {5.5, 0.2216550473701122 - 0.3124330055128066 I}, {6.0, 0.2223453688235502 - 0.3186425638621002 I}, {6.5, 0.227315446469319 - 0.3309197779464309 I}, {7.0, 0.2354725270130381 - 0.3390139286220937 I}, {7.5, 0.2422344825490438 - 0.3415011917633459 I}, {8.0, 0.246100035397473 - 0.3414188675549008 I}}
+};"], "Input"],
+
+ Cell["2. Relative-error evaluation", "Section"],
+ Cell[BoxData[
+"relativeError[data_] := Table[
+  {data[[i, 1]], Abs[data[[i + 1, 2]] - data[[i, 2]]]/Abs[data[[i, 2]]]},
+  {i, 1, Length[data] - 1}
+];
+
+spectralData = Table[
+  relativeError[Table[{spectralRaw[[i, 1]], spectralRaw[[i, 2, mode]]}, {i, Length[spectralRaw]}]],
+  {mode, 1, 3}
+];
+precisionData = relativeError /@ precisionRaw;
+zmaxData = relativeError /@ zmaxRaw;
+
+If[!And @@ (# > 0 & /@ Flatten[{spectralData[[All, All, 2]], precisionData[[All, All, 2]], zmaxData[[All, All, 2]]}]),
+  Print[\"Error: non-positive relative error cannot be displayed on a logarithmic axis.\"]
+];
+
+Print[\"Delta B = 20; spectral points per mode: \", Length /@ spectralData];
+Print[\"Delta Pre = 1; precision points per case: \", Length /@ precisionData];
+Print[\"Delta zmax = 0.5; cutoff points per case: \", Length /@ zmaxData];"], "Input"],
+
+ Cell["3. Plot style and EPS export", "Section"],
+ Cell[BoxData[
+"tickFontSize = 18;
+axisLabelFontSize = 24;
+legendFontSize = 17;
+
+plotStyles = {Directive[Blue, Thickness[0.005]], Directive[Red, Thickness[0.005]], Directive[Darker[Green, 0.25], Thickness[0.005]]};
+plotMarkers = {{FromCharacterCode[9650], 18}, {FromCharacterCode[9632], 16}, {FromCharacterCode[9670], 16}};
+
+makeRelativePlot[data_, legendLabels_, xLabel_, xRange_, yRange_, legendPosition_] :=
+ ListLogPlot[
+  data,
+  PlotRange -> {xRange, yRange},
+  PlotLegends -> Placed[
+    LineLegend[plotStyles, legendLabels, LegendMarkers -> plotMarkers,
+      Joined -> ConstantArray[False, Length[legendLabels]],
+      LegendMarkerSize -> {22, 16},
+      LabelStyle -> Directive[Black, FontSize -> legendFontSize],
+      LegendMargins -> 0,
+      LegendLayout -> (Grid[#, Spacings -> {0.15, 0.15}, Alignment -> Left] &)],
+    Scaled[legendPosition]],
+  LabelStyle -> Directive[Black, FontSize -> tickFontSize],
+  FrameTicksStyle -> Directive[Black, FontSize -> tickFontSize],
+  TicksStyle -> Directive[Black, FontSize -> tickFontSize],
+  FrameLabel -> {
+    Style[xLabel, FontSize -> axisLabelFontSize, Black],
+    Style[Subscript[\[Delta]\[Omega], N], FontSize -> axisLabelFontSize, Black]
+  },
+  FrameStyle -> Directive[Thickness[0.003], Black],
+  AxesStyle -> Directive[Thickness[0.003], Black],
+  PlotStyle -> plotStyles,
+  Frame -> True,
+  Axes -> {True, True},
+  PlotMarkers -> plotMarkers,
+  Joined -> False,
+  GridLines -> {None, None},
+  ImageSize -> {440, 310},
+  ImagePadding -> {{110, 18}, {68, 18}},
+  AspectRatio -> Full,
+  PlotRangePadding -> {{None, None}, {None, None}}
+ ];
+
+spectralPlot = makeRelativePlot[
+  spectralData,
+  {Subscript[\[Omega], 1], Subscript[\[Omega], 2], Subscript[\[Omega], 3]},
+  Style[B, Italic], {375, 485}, {2.0 10^-4, 2.2 10^-3}, {0.16, 0.18}
+];
+
+caseLegends = {
+  Row[{\[Epsilon], \" = 0.1,  \", \[Beta], Style[a, Italic], \" = 5\"}],
+  Row[{\[Epsilon], \" = 0.1,  \", \[Beta], Style[a, Italic], \" = 3\"}],
+  Row[{\[Epsilon], \" = 0.01, \", \[Beta], Style[a, Italic], \" = 5\"}]
+};
+
+precisionPlot = makeRelativePlot[
+  precisionData, caseLegends, Style[Pre, Italic], {3.8, 11.2}, {10^-10, 2.0 10^-2}, {0.27, 0.18}
+];
+
+zmaxPlot = makeRelativePlot[
+  zmaxData, caseLegends, Subscript[Style[z, Italic], max], {4.3, 8.2}, {5.0 10^-4, 5.0 10^-2}, {0.24, 0.16}
+];
+
+outputDirectory = With[{nbDir = Quiet[Check[NotebookDirectory[], $Failed]]}, If[StringQ[nbDir], nbDir, Directory[]]];
+Export[FileNameJoin[{outputDirectory, \"spectral-method-relative-error.eps\"}], spectralPlot, \"EPS\"];
+Export[FileNameJoin[{outputDirectory, \"direct-integration-precision-relative-error.eps\"}], precisionPlot, \"EPS\"];
+Export[FileNameJoin[{outputDirectory, \"direct-integration-zmax-relative-error.eps\"}], zmaxPlot, \"EPS\"];
+
+Column[{spectralPlot, precisionPlot, zmaxPlot}, Spacings -> 1]"], "Input"]
+},
+ WindowSize -> {1180, 820},
+ WindowMargins -> {{Automatic, 20}, {Automatic, 20}},
+ Magnification :> 1.0,
+ FrontEndVersion -> "13.3 for Microsoft Windows (64-bit)",
+ StyleDefinitions -> "Default.nb"
+]
